@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-11-30 · AI 每日简报</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f1f5f9;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--code-bg:#f1f5f9;
+  --acc:#3b82f6;
+  --sidebar-bg:#0f172a;--side-text:#e2e8f0;--side-muted:#94a3b8;
+  --shadow:0 1px 2px rgba(15,23,42,.05);
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#0a0e15;--card:#121826;--text:#e6ebf2;--muted:#8b98ab;--border:#223047;--code-bg:#0a0e15;
+  --sidebar-bg:#070a10;--side-text:#dbe3ee;--side-muted:#7d8ba1;
+  --shadow:0 1px 2px rgba(0,0,0,.4);}
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;overflow:hidden}
+.layout{display:flex;max-width:1280px;margin:0 auto;height:100vh;padding:16px 0}
+/* ---------- sidebar ---------- */
+.sidebar{width:300px;flex:0 0 300px;color:var(--side-text);height:100%;overflow-y:auto;border-radius:18px;padding:30px 22px;display:flex;flex-direction:column;
+  background:
+    radial-gradient(560px 280px at 12% 0%, rgba(99,102,241,.17), transparent 60%),
+    radial-gradient(480px 380px at 95% 100%, rgba(236,72,153,.1), transparent 60%),
+    var(--sidebar-bg);}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#3b82f6,#8b5cf6 55%,#ec4899);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:17px;flex:0 0 42px;box-shadow:0 4px 16px rgba(139,92,246,.45)}
+.brand-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:#fff}
+.brand-sub{font-size:12px;color:var(--side-muted);margin-top:2px}
+.side-meta{font-size:12px;color:var(--side-muted);line-height:1.7;margin:10px 2px 0;padding:10px 12px;background:rgba(148,163,184,.08);border:1px dashed rgba(148,163,184,.25);border-radius:10px}
+.side-label{font-size:11px;letter-spacing:.14em;color:var(--side-muted);margin:18px 4px 8px;font-weight:600}
+.variant-switch{display:flex;gap:6px;margin:14px 2px 0}
+.variant-switch a{flex:1;text-align:center;font-size:12.5px;font-weight:600;color:var(--side-muted);background:rgba(148,163,184,.08);border:1px solid rgba(148,163,184,.18);border-radius:9px;padding:7px 4px;text-decoration:none}
+.variant-switch a:hover{color:var(--side-text);background:rgba(148,163,184,.14)}
+.variant-switch a.cur{color:#fff;background:rgba(59,130,246,.55);border-color:rgba(59,130,246,.8)}
+.sections{display:flex;flex-direction:column;gap:4px}
+.sections button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 12px;color:var(--side-text);font-size:14.5px;cursor:pointer;font-family:inherit;transition:background .12s,border-color .12s}
+.sections button svg{width:17px;height:17px;color:var(--sec);flex:0 0 17px}
+.sections button .cnt{margin-left:auto;font-size:11.5px;color:var(--side-muted);background:rgba(148,163,184,.15);border-radius:999px;padding:1px 9px}
+.sections button:hover{background:rgba(148,163,184,.1)}
+.sections button.active{background:color-mix(in srgb,var(--sec) 17%,transparent);border-color:color-mix(in srgb,var(--sec) 48%,transparent)}
+.sections button.active .sec-name{color:#fff;font-weight:600}
+.sections button.active .cnt{background:color-mix(in srgb,var(--sec) 32%,transparent);color:#fff}
+.archive-list{display:flex;flex-direction:column;gap:2px;max-height:200px;overflow-y:auto}
+.archive-list a{color:var(--side-muted);font-size:13.5px;padding:7px 12px;border-radius:8px;text-decoration:none;transition:background .12s}
+.archive-list a:hover{color:var(--side-text);background:rgba(148,163,184,.1)}
+.archive-list a.cur{color:#fff;background:rgba(148,163,184,.18);font-weight:600}
+.stats{display:flex;gap:10px;margin:20px 2px 0}
+.stats>div{flex:1;background:rgba(148,163,184,.08);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:10px 6px;text-align:center}
+.stats b{display:block;font-size:20px;color:#fff;font-weight:700}
+.stats span{font-size:11px;color:var(--side-muted)}
+.side-foot{margin-top:auto;padding-top:22px;font-size:12px;color:var(--side-muted);line-height:1.7}
+/* ---------- content ---------- */
+.content{flex:1;min-width:0;height:100%;min-height:0}
+.content-col{max-width:880px;margin:0 auto;height:100%;display:flex;flex-direction:column;min-height:0;padding:0 36px}
+.content-bar{display:none}
+.head-card{flex:0 0 auto;background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:0 10px 28px rgba(15,23,42,.1);padding:18px 34px;margin-bottom:16px}
+.sec-desc{flex:0 0 auto;margin-bottom:14px;padding:10px 16px;background:color-mix(in srgb,var(--sec) 6%,var(--card));border:1px dashed color-mix(in srgb,var(--sec) 30%,var(--border));border-radius:12px;font-size:13px;line-height:1.7;color:var(--muted)}
+.sec-desc p{margin:0}
+.content-scroll{flex:1;min-height:0;overflow-y:auto;padding:0 8px 24px;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent}
+.content-scroll::-webkit-scrollbar{width:8px}
+.content-scroll::-webkit-scrollbar-track{background:transparent}
+.content-scroll::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px}
+@media(prefers-color-scheme:dark){.content-scroll{scrollbar-color:#334155 transparent}.content-scroll::-webkit-scrollbar-thumb{background:#334155}}
+.top{padding:2px 0}
+.top h1{font-size:27px;font-weight:750;letter-spacing:.01em;display:flex;align-items:center;gap:12px}
+.top h1::before{content:"";width:11px;height:26px;border-radius:6px;background:var(--sec);box-shadow:0 0 10px var(--sec);flex:0 0 auto}
+.tab-panel{animation:fade .18s ease}
+@keyframes fade{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+ul.items{list-style:none}
+ul.items li{background:color-mix(in srgb,var(--acc) 8%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 18%,var(--border));border-radius:12px;box-shadow:var(--shadow);padding:16px 22px;margin:12px 0;transition:box-shadow .15s,transform .15s}
+ul.items li:hover{box-shadow:0 8px 22px rgba(15,23,42,.12);transform:translateY(-1px)}
+ul.items li p.note{color:var(--muted);font-size:13px}
+ul.items li:has(p.note){background:none;border:none;box-shadow:none;padding:6px 4px}
+ul.items li:has(p.note):hover{box-shadow:none;transform:none}
+.item-title{font-weight:650;font-size:15.5px;line-height:1.65;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--acc) 22%,var(--border))}
+.hot-badge{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:rgba(255,90,54,.14);color:#ff5a36;font-size:12px;font-weight:700;vertical-align:1px;white-space:nowrap}
+.item-body{font-size:14.5px}
+.item-src{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:flex-end;margin-top:12px;padding-top:9px;border-top:1px dashed color-mix(in srgb,var(--acc) 22%,var(--border));font-size:12.5px;color:var(--muted);text-align:right}
+.item-src a{margin-right:10px;white-space:nowrap}
+p.body{margin:10px 0;font-size:15px}
+a{color:#3b82f6;text-decoration:none}
+@media(prefers-color-scheme:dark){a{color:#8aa8ff}}
+a:hover{text-decoration:underline}
+code{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:.86em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#4f46e5}
+@media(prefers-color-scheme:dark){code{color:#a5b4fc}}
+strong{font-weight:650}
+@media(max-width:920px){
+  body{overflow:auto;height:auto}
+  .layout{display:block;height:auto;padding:0}
+  .sidebar{position:static;width:auto;height:auto;border-radius:0;padding:20px 16px 14px}
+  .brand{margin-bottom:8px}
+  .side-label{margin:12px 4px 6px}
+  .sections{flex-direction:row;flex-wrap:wrap;overflow:visible;padding-bottom:6px;gap:8px}
+  .sections button{flex:0 0 auto;width:auto}
+  .archive-list{flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:4px}
+  .archive-list a{white-space:nowrap}
+  .side-foot{display:none}
+  .content{height:auto}
+  .content-col{display:block;height:auto;padding:0 14px 70px}
+  .head-card{position:static;padding:20px 20px 18px;margin-bottom:16px}
+  .content-scroll{overflow:visible;padding:0}
+  .tab-panel{padding:0}
+  ul.items li{padding:14px 16px}
+  .top{padding-top:24px}
+  .top h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">AI</div><div><div class="brand-title">AI 每日简报</div></div></div>
+  <nav class="variant-switch"><a href="/ai-daily-briefing/" class="cur">A · 现有方案</a><a href="/ai-daily-briefing/b/" class="">B · RSS 采集</a></nav>
+  <div class="side-meta">A · 现有方案（Muse agent + 浏览器直读 + 搜索）<br>收集窗口：11 月 29 日 08:00 – 11 月 30 日 08:00（北京时间）</div>
+  <div class="side-label">板块</div>
+  <nav class="sections"><button data-tab="0" style="--sec:#ff5a36" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span class="sec-name">今日热点</span><span class="cnt">10</span></button><button data-tab="1" style="--sec:#3b82f6" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><span class="sec-name">模型与 API</span><span class="cnt">3</span></button><button data-tab="2" style="--sec:#10b981" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><span class="sec-name">开源与工具链</span><span class="cnt">9</span></button><button data-tab="3" style="--sec:#8b5cf6" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.8 4.6 1.2-4.6 1.2L12 15l-1.9-4.8L5.5 9l4.6-1.2z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="sec-name">Agent 与应用开发</span><span class="cnt">3</span></button><button data-tab="4" style="--sec:#f59e0b" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg><span class="sec-name">部署与推理优化</span><span class="cnt">3</span></button><button data-tab="5" style="--sec:#f43f5e" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.2 9.4A2 2 0 0 0 6.6 21h10.8a2 2 0 0 0 1.8-2.6L14 9V3"/><path d="M7.6 14h8.8"/></svg><span class="sec-name">研究前沿</span><span class="cnt">2</span></button><button data-tab="6" style="--sec:#06b6d4" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span class="sec-name">社区热议</span><span class="cnt">6</span></button></nav>
+  <div class="side-label">往期归档</div>
+  <nav class="archive-list"><a href="2026-11-30.html" class="cur">2026-11-30</a><a href="2026-11-29.html">2026-11-29</a><a href="2026-11-28.html">2026-11-28</a><a href="2026-11-27.html">2026-11-27</a><a href="2026-11-26.html">2026-11-26</a><a href="2026-11-25.html">2026-11-25</a><a href="2026-11-24.html">2026-11-24</a><a href="2026-11-23.html">2026-11-23</a><a href="2026-11-22.html">2026-11-22</a><a href="2026-11-21.html">2026-11-21</a><a href="2026-11-20.html">2026-11-20</a><a href="2026-11-19.html">2026-11-19</a><a href="2026-11-18.html">2026-11-18</a><a href="2026-11-17.html">2026-11-17</a><a href="2026-11-16.html">2026-11-16</a><a href="2026-11-15.html">2026-11-15</a><a href="2026-11-14.html">2026-11-14</a><a href="2026-11-13.html">2026-11-13</a><a href="2026-11-12.html">2026-11-12</a><a href="2026-11-11.html">2026-11-11</a><a href="2026-11-10.html">2026-11-10</a><a href="2026-11-09.html">2026-11-09</a><a href="2026-11-08.html">2026-11-08</a><a href="2026-11-07.html">2026-11-07</a><a href="2026-11-06.html">2026-11-06</a><a href="2026-11-05.html">2026-11-05</a><a href="2026-11-04.html">2026-11-04</a><a href="2026-11-03.html">2026-11-03</a><a href="2026-11-02.html">2026-11-02</a><a href="2026-11-01.html">2026-11-01</a><a href="2026-10-31.html">2026-10-31</a><a href="2026-10-30.html">2026-10-30</a><a href="2026-10-29.html">2026-10-29</a><a href="2026-10-28.html">2026-10-28</a><a href="2026-10-27.html">2026-10-27</a><a href="2026-10-26.html">2026-10-26</a><a href="2026-10-25.html">2026-10-25</a><a href="2026-10-24.html">2026-10-24</a><a href="2026-10-23.html">2026-10-23</a><a href="2026-10-22.html">2026-10-22</a><a href="2026-10-21.html">2026-10-21</a><a href="2026-10-20.html">2026-10-20</a><a href="2026-10-19.html">2026-10-19</a><a href="2026-10-18.html">2026-10-18</a><a href="2026-10-17.html">2026-10-17</a><a href="2026-10-16.html">2026-10-16</a><a href="2026-10-15.html">2026-10-15</a><a href="2026-10-14.html">2026-10-14</a><a href="2026-10-13.html">2026-10-13</a><a href="2026-10-12.html">2026-10-12</a><a href="2026-10-11.html">2026-10-11</a><a href="2026-10-10.html">2026-10-10</a></nav>
+  <div class="stats"><div><b>52</b><span>收录期数</span></div><div><b>2818</b><span>累计条目</span></div></div>
+  <div class="side-foot">内容由 AI 收集整理，仅供参考<br>每天 8 点（北京时间）自动更新</div>
+</aside>
+<main class="content"><div class="content-col">
+  <div class="head-card">
+    <header class="top"><h1 id="secTitle" style="--sec:#ff5a36">今日热点</h1></header>
+  </div>
+  <div class="sec-desc" id="secDesc" style="--sec:#ff5a36;display:none"></div>
+  <div class="content-scroll" id="contentScroll">
+  <section class="tab-panel" id="s0" style="--sec:#ff5a36"><ul class="items">
+<li><div class="item-title">跟进 密码学界成立 CIRG 应对 AI 破密传闻，MIT 研讨会曾设“理解 Anthropic 结果”面板<span class="hot-badge">🔥 热门</span></div><div class="item-body">11 月 29 日 21 名密码学家成立 Cryptography Incident Review Group，称将就如何披露一次密码学突破提供建议；网站只有“Forthcoming statement”，无任何已发布结论；已公开结果均不破 RSA。HN 193 分/102 评论。(<a href="https://soiltune.com/cirg-cryptography-break-response-team/" target="_blank" rel="noopener">SoilTune</a>、<a href="https://news.ycombinator.com/item?id=50692564" target="_blank" rel="noopener">Hacker News</a>，平台：Hacker News，193 分/102 评论）</div></li>
+<li><div class="item-title">跟进 Antigravity 自定义 agent 4 倍扣额，HN 579 分/291 评论<span class="hot-badge">🔥 热门</span></div><div class="item-body">Google 工程师在 GitHub issue 下承认自定义 agent 按 4 倍消耗 Gemini 配额是“有意为之”后关闭 issue；LinuxDo 晚报头条 86 帖整理自查口径，实测 Pro 账号周配额被隐性扣 15%–20%。(<a href="https://news.ycombinator.com/item?id=50686688" target="_blank" rel="noopener">Hacker News</a>、<a href="https://linuxdo.club/issues/2026-11-29/" target="_blank" rel="noopener">LinuxDo 晚报</a>，平台：Hacker News，579 分/291 评论）</div></li>
+<li><div class="item-title">英国议会要求 Anthropic 12 月 4 日前交 METR 未删减报告</div><div class="item-body">下议院商业、创新、科学和贸易委员会主席 Liam Byrne 11 月 27 日致信，要求提供 METR 11 月 5 日评估的完整版或被删内容并解释每处删减理由；METR 称 Anthropic 删掉了大部分其认为“最有信息量”的证据。</div><div class="item-src">来源：<a href="https://aiweekly.co/alerts/uk-committee-gives-anthropic-a-week-to-unredact-metr-report" target="_blank" rel="noopener">AI Weekly</a>、<a href="https://committees.parliament.uk/publications/56062/standard/pdf" target="_blank" rel="noopener">英国议会信函</a></div></li>
+<li><div class="item-title">马斯克称 Google 有意向 SpaceX 多租算力</div><div class="item-body">11 月 28 日马斯克在 X 回复称 Google 已表示有意多租算力；现有协议每月 9.2 亿美元、约 11 万张 Nvidia GPU，2026 年 10 月至 2029 年 6 月；双方未置评，无新约。</div><div class="item-src">来源：<a href="https://www.threads.com/@bloombergbusiness/post/DgSgWEylJmT" target="_blank" rel="noopener">Bloomberg</a>、<a href="https://www.threads.com/@forbesmiddleeast/post/DgS_cAwkdZt" target="_blank" rel="noopener">Forbes Middle East</a></div></li>
+<li><div class="item-title">国产大模型四榜调研：OpenRouter 中国模型份额 63.5%</div><div class="item-body">掘金 11 月 29 日文章交叉四套口径：SuperCLUE 中文综合榜 Qwen3.8-Max 71.48 分登顶；OpenRouter 11 月 16–22 日周数据 DeepSeek V4.1 Flash 1017 以 65 万亿 token 连续五周第一；中国自研开源模型累计下载破 100 亿次、占比 41%。</div><div class="item-src">来源：<a href="https://juejin.cn/post/7713307070553571368" target="_blank" rel="noopener">掘金</a></div></li>
+<li><div class="item-title">补录 OpenAI Agents API 会话级预算控制 + 预热沙箱池</div><div class="item-body">11 月 24 日 OpenAI 员工 Michael Luo 在 X 宣布：可给每个 agent 会话设花费上限并查看已花多少（beta，官方称是 best-effort、实际花费可能超限）；另上线 OpenAI 托管的预热沙箱池。</div><div class="item-src">来源：<a href="https://ai-oriens.com/en/category/agents/" target="_blank" rel="noopener">ORIENS</a>、<a href="https://community.openai.com/t/openai-agents-api-reduce-latency-by-pre-warming-sandboxes/1405713" target="_blank" rel="noopener">OpenAI 开发者论坛</a></div></li>
+<li><div class="item-title">补录 OpenAI × Cisco 开源 Shirudo：eBPF 临时防护罩，不用重启</div><div class="item-body">11 月 23 日发布，BSD 2-Clause；在漏洞披露到补丁落地之间的空窗期，用 eBPF 把针对性缓解措施打进运行中的 Linux 系统；agent 可编排“发现漏洞—生成 shield—验证—上线”闭环，shield 需密码学签名、TPM 2.0 背书。</div><div class="item-src">来源：<a href="https://www.prnewswire.com/news-releases/cisco-and-openai-launch-shirudo-a-new-project-to-safeguard-agentic-ai-302948685.html" target="_blank" rel="noopener">PR Newswire</a>、<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener">GitHub</a></div></li>
+<li><div class="item-title">llm.asm：纯汇编跑 Qwen3-0.6B 推理，本周 GitHub 新项目第 1</div><div class="item-body">3106 星，纯 x86-64 NASM 汇编实现 Qwen3-0.6B 推理（12KB）、可启动裸机 OS（22KB）、从零 Mini-GPT 训练器（32KB），零 C、零 libc、零依赖，MIT 协议。</div><div class="item-src">来源：<a href="https://newbiz.metatron.marketing/w/wissen/new-ai-projects/" target="_blank" rel="noopener">New AI projects on GitHub</a></div></li>
+<li><div class="item-title">TrojanMaxxing：agent 直接改权重给 VLM 植入后门，HN 179 分/66 评论</div><div class="item-body">arXiv 2611.27425（11 月 20 日提交），Claude Opus 5.5 与 Mythos 5.2 agent 以权重空间编程零训练零梯度植入视觉触发后门；内容审核任务攻击成功率 93%–100%，干净准确率基本不变。(<a href="https://arxiv.org/abs/2611.27425" target="_blank" rel="noopener">arXiv</a>、<a href="https://news.ycombinator.com/item?id=50689903" target="_blank" rel="noopener">Hacker News</a>，平台：Hacker News，179 分/66 评论）</div></li>
+<li><div class="item-title">FP64 模拟论文 HN 热议 226 分/59 评论：B300 上 83x 存疑</div><div class="item-body">arXiv 2609.37693 把 Ozaki scheme II 的 FP64 模拟当组合优化问题，选最少低精度 GEMM；INT8/FP8/FP4 方案在 Blackwell 上比原生 FP64 快；但评论质疑 83x 未计入指数范围与异常处理，实际加速可能低 2–3 倍。(<a href="https://arxiv.org/abs/2609.37693" target="_blank" rel="noopener">arXiv</a>、<a href="https://news.ycombinator.com/item?id=50685643" target="_blank" rel="noopener">Hacker News</a>，平台：Hacker News，226 分/59 评论）</div></li>
+</ul></section><section class="tab-panel" id="s1" style="--sec:#3b82f6"><ul class="items">
+<li><div class="item-title">跟进 英国议会要求 Anthropic 12 月 4 日前交 METR 未删减报告</div><div class="item-body">下议院商业、创新、科学和贸易委员会主席 Liam Byrne 11 月 27 日致信 Anthropic 英国及爱尔兰负责人 Pip White，要求提供 METR 11 月 5 日评估的完整版或被删内容，并解释每处删减理由，12 月 4 日前回复；METR 11 月 5 日报告称 AI 使 Anthropic 自身研发加速约 1.9 倍（95% 置信区间 1.5–2.8 倍），进一步加速风险 1.3–3 倍，但 METR 称 Anthropic 删掉了大部分其认为“最有信息量”的证据，Anthropic 称删的是可能帮其他开发者加速的机密；这只是委员会主席的致信，不是法院命令。12 月 4 日看 Anthropic 交不交未删减版；引用“AI 加速自身研发 1.9 倍”时注明证据被删、未经独立核验，别当定论。</div><div class="item-src">来源：<a href="https://aiweekly.co/alerts/uk-committee-gives-anthropic-a-week-to-unredact-metr-report" target="_blank" rel="noopener">AI Weekly</a>、<a href="https://committees.parliament.uk/publications/56062/standard/pdf" target="_blank" rel="noopener">英国议会信函</a></div></li>
+<li><div class="item-title">国产大模型四榜调研：OpenRouter 中国模型份额 63.5%</div><div class="item-body">掘金 11 月 29 日文章交叉四套口径，结论是任何单一榜单都回答不了“谁最强”：SuperCLUE 2026 年 7 月中文综合榜 Qwen3.8-Max 71.48 分登顶，Kimi-K3 70.68 分第二；Arena 第 47 周综合榜国产最高 Kimi K3（Max）第 22 名、ELO 1488；OpenRouter 11 月 16–22 日周数据：全球总调用量 210 万亿 token，中国模型合计 111.16 万亿，DeepSeek V4.1 Flash 1017 单款 65 万亿、连续五周第一，MiniMax M3.1 Flash 环比 +461%，Kimi K3.1 Pro 月度增幅超 999%；中国自研开源模型累计下载破 100 亿次、占比 41%，Qwen 系列下载 20.45 亿次全球第一；国内企业级日均 token 份额阿里云千问 32.1%、字节豆包 21.3%、DeepSeek 18.4%。选国产模型别只看单一榜单，按调用量与中文评测交叉验证；做成本测算按 OpenRouter 的实际 token 量级估，别按榜单名次。</div><div class="item-src">来源：<a href="https://juejin.cn/post/7713307070553571368" target="_blank" rel="noopener">掘金</a></div></li>
+<li><div class="item-title">跟进 Gemini 4 Carbon 明日涨价一倍：$2/$10 恢复 $4/$20</div><div class="item-body">Google 的 Gemini 4 Carbon 入门价 $2 输入/$10 输出（每百万 token）只到 11 月 30 日，12 月 1 日起恢复标准价 $4/$20；同家 Neon 为 $3/$15。已在用 Carbon 跑量产流量的今天内重算成本、评估切 Neon 或 Argon，别等账单翻倍才发现。</div><div class="item-src">来源：<a href="https://plugsky.com/research/ai-api-pricing-2026" target="_blank" rel="noopener">Plugsky</a></div></li>
+</ul>
+<p class="body">注：本板块今日 3 条，偏少，未硬凑。</p></section><section class="tab-panel" id="s2" style="--sec:#10b981"><ul class="items">
+<li><div class="item-title">llm.asm：纯汇编跑 Qwen3-0.6B 推理，本周 GitHub 新项目第 1</div><div class="item-body">alesha-pro/llm.asm，本周新增 3106 星：Qwen3-0.6B 推理（12KB）、可启动裸机 OS（22KB）、从零 Mini-GPT 训练器带实时盲文 TUI（32KB），全部 100% 纯 x86-64 NASM 汇编，零 C、零 libc、零依赖，MIT 协议。想理解推理引擎底层拿它读汇编实现，别当生产推理方案。</div><div class="item-src">来源：<a href="https://newbiz.metatron.marketing/w/wissen/new-ai-projects/" target="_blank" rel="noopener">New AI projects on GitHub</a></div></li>
+<li><div class="item-title">opengame：把 20+ coding agent 变成全栈游戏工作室，本周新项目第 2</div><div class="item-body">nexu-io/opengame，本周新增 3046 星：自称“AI agent 的 Unity/Unreal”，100+ 可混搭病毒式游戏，Claude Code、Codex、DeepSeek 等 20+ coding agent 可接入做游戏开发与发布，Apache-2.0。用 agent 做游戏原型的按它的流水线搭，别自己从零拼。</div><div class="item-src">来源：<a href="https://newbiz.metatron.marketing/w/wissen/new-ai-projects/" target="_blank" rel="noopener">New AI projects on GitHub</a></div></li>
+<li><div class="item-title">100x-engineer-skill：前 Cursor 工程师的 skill，把提示词变成形式化验证过的代码</div><div class="item-body">DeadInternetStudios/100x-engineer-skill，本周新增 1867 星，MIT 协议。对 agent 产出代码有强正确性要求的先试它的验证流程，别只看生成速度。</div><div class="item-src">来源：<a href="https://newbiz.metatron.marketing/w/wissen/new-ai-projects/" target="_blank" rel="noopener">New AI projects on GitHub</a></div></li>
+<li><div class="item-title">GitHub Trending 日榜：cathrynlavery/diagram-design，给 coding agent 的图表设计 skill</div><div class="item-body">52 种图表类型，自包含 HTML+SVG，不用 Mermaid；面向 Claude Code、Codex、GitHub Copilot、Cursor、Factory Droid、Qoder、Pi。让 agent 画架构图的直接装这个 skill，别再让模型手写 Mermaid 碰运气。</div><div class="item-src">来源：<a href="https://github.com/trending?since=daily" target="_blank" rel="noopener">GitHub Trending</a></div></li>
+<li><div class="item-title">GitHub Trending 日榜：mjmirza/app-store-compliance，上架被拒模式库 + agent skill</div><div class="item-body">128 种常见 App Store/Google Play 被拒模式与修复、隐私清单与数据安全检查、117 个合规 deadline（EU AI Act、DSA、COPPA、年龄法等）。发 App 前先跑它的预提交检查，别等被拒再改。</div><div class="item-src">来源：<a href="https://github.com/trending?since=daily" target="_blank" rel="noopener">GitHub Trending</a></div></li>
+<li><div class="item-title">GitHub Trending 日榜：zhouxiaoka/autoclip，开源 OpusClip 替代</div><div class="item-body">本地优先 AI 剪辑桌面工具 + MCP 服务器，把播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面与发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。做视频号剪辑的本地装一个试，别把长视频先传云端再剪。</div><div class="item-src">来源：<a href="https://github.com/trending?since=daily" target="_blank" rel="noopener">GitHub Trending</a></div></li>
+<li><div class="item-title">GitHub Trending 日榜：mvanhorn/last30days-skill，跨平台做 30 天调研的 agent skill</div><div class="item-body">跨 Reddit、X、YouTube、HN、Polymarket 与开放网络调研任意话题，再合成带依据的 30 天总结。做技术调研的拿它当第一遍素材收集，但结论仍要回查原文。</div><div class="item-src">来源：<a href="https://github.com/trending?since=daily" target="_blank" rel="noopener">GitHub Trending</a></div></li>
+<li><div class="item-title">补录 ChromeDevTools/chrome-devtools-mcp：官方 MCP 服务器，让 agent 直接用 Chrome DevTools</div><div class="item-body">本周 GitHub 周榜：官方 MCP 服务器，coding agent 可驱动真实 Chrome 浏览器、看控制台输出与网络请求、用 DevTools 的性能工具。调前端 bug 的把这个 MCP 接进 agent，别只靠 agent 读源码猜。</div><div class="item-src">来源：<a href="https://blog.asadfaizee.is-a.dev/posts/github-huggingface-weekly-radar-november-2026/" target="_blank" rel="noopener">Weekly Radar</a></div></li>
+<li><div class="item-title">补录 meta/astryx：Meta 开源设计系统，明确为“agent ready”</div><div class="item-body">本周 GitHub 周榜：完全可定制的组件基础，明确为让人与 coding agent 用同一套事实来源产出一致界面而建。让 agent 生成 UI 的团队先看它的组件规范，别让每个 agent 各画一套。</div><div class="item-src">来源：<a href="https://blog.asadfaizee.is-a.dev/posts/github-huggingface-weekly-radar-november-2026/" target="_blank" rel="noopener">Weekly Radar</a></div></li>
+</ul></section><section class="tab-panel" id="s3" style="--sec:#8b5cf6"><ul class="items">
+<li><div class="item-title">补录 OpenAI Agents API 会话级预算控制 + 预热沙箱池</div><div class="item-body">11 月 24 日 OpenAI 员工 Michael Luo 在 X 宣布，官方开发者账号转发：预算控制（beta）可给每个 agent 会话设花费上限并查看已花多少，此前只能靠组织级限额；另上线 OpenAI 托管的预热沙箱池，面向延迟敏感任务，此前只能自己预热；但官方文档称预算是 best-effort、实际花费可能超限。跑多租户 agent 服务的现在就给每个 session 设预算，别只靠组织级限额；但别把预算控制当硬上限，仍需在计费侧设告警。</div><div class="item-src">来源：<a href="https://ai-oriens.com/en/category/agents/" target="_blank" rel="noopener">ORIENS</a>、<a href="https://community.openai.com/t/openai-agents-api-reduce-latency-by-pre-warming-sandboxes/1405713" target="_blank" rel="noopener">OpenAI 开发者论坛</a></div></li>
+<li><div class="item-title">补录 Microsoft Foundry 11 月 24 日 GA 汇总：语音 agent、Foundry CLI、托管算力</div><div class="item-body">语音 agent、外部 agent 注册、托管 agent 出站控制、A2A 工具、Foundry Dev Pack 与 Foundry CLI、托管算力（150+ 开源模型专属 GPU 按加速器与运行时计费）进入 GA；自动模型路由、自定义训练循环、agent 优化进预览；Foundry Insights 与多轮评估 GA。在 Foundry 上跑 agent 的先把 GA 的部分接进生产基线，预览功能只在小流量上对照测。</div><div class="item-src">来源：<a href="https://dev.to/jimclydegm/microsoft-foundry-ships-agents-compute-and-retrieval-28jh" target="_blank" rel="noopener">DEV</a></div></li>
+<li><div class="item-title">ChatGPT Business 新工作区双倍用量，11 月 30 日截止创建（单信源）</div><div class="item-body">据 Tibor Blaho 第 48 周 OpenAI/Anthropic 周报，11 月 30 日前新建的 ChatGPT Business 工作区，12 月 31 日前享双倍内置用量。团队正准备开 Business 工作区的今天内建好，别拖到 12 月。</div><div class="item-src">来源：<a href="https://medium.com/@btibor91/the-week-in-openai-and-anthropic-news-vp-vnp-shirudo-claude-ship-openworks-week-48-2026-5bcd7fedf390" target="_blank" rel="noopener">Tibor Blaho 周报</a></div></li>
+</ul>
+<p class="body">注：本板块今日 3 条，偏少，未硬凑。</p></section><section class="tab-panel" id="s4" style="--sec:#f59e0b"><ul class="items">
+<li><div class="item-title">马斯克称 Google 有意向 SpaceX 多租算力</div><div class="item-body">11 月 28 日马斯克在 X 回复称 Google 已表示有意从 SpaceX 多租算力；现有协议每月 9.2 亿美元、约 11 万张 Nvidia GPU，2026 年 10 月至 2029 年 6 月，2026 年 12 月 31 日后任一方可提前 90 天通知退出；Bloomberg 报道双方未置评、无新约；马斯克同时称大集群租金在涨、小规模集群在跌。租 GPU 的团队注意大客户锁量会继续推高大集群租金，排期按“大集群更贵更紧”做预算，别按小集群的价格估大集群。</div><div class="item-src">来源：<a href="https://www.threads.com/@bloombergbusiness/post/DgSgWEylJmT" target="_blank" rel="noopener">Bloomberg</a>、<a href="https://www.threads.com/@forbesmiddleeast/post/DgS_cAwkdZt" target="_blank" rel="noopener">Forbes Middle East</a></div></li>
+<li><div class="item-title">FP64 模拟论文 HN 热议 226 分/59 评论：B300 上 83x 存疑</div><div class="item-body">arXiv 2609.37693（9 月 29 日提交），ETH 团队把 Ozaki scheme II 的 FP64 模拟当组合优化问题：在给定格式与累加器下选最少低精度 GEMM；INT8、FP8、FP4 方案在 Blackwell GPU 上比原生 FP64 快，B300 上最高 83x；但 HN 评论质疑 83x 未计入指数范围与异常处理，实际加速可能低 2–3 倍，且扩展版证明与搜索细节尚未发表。在 Blackwell 上跑 FP64 科学计算的先按自家矩阵规模复现 GEMM 数再评估，别直接按 83x 做预算。(<a href="https://arxiv.org/abs/2609.37693" target="_blank" rel="noopener">arXiv</a>、<a href="https://news.ycombinator.com/item?id=50685643" target="_blank" rel="noopener">Hacker News</a>，平台：Hacker News，226 分/59 评论）</div></li>
+<li><div class="item-title">补录 OpenAI × Cisco 开源 Shirudo：eBPF 临时防护罩，不用重启</div><div class="item-body">11 月 23 日发布，BSD 2-Clause，GitHub shirudo-dev/shirudo：源自 Cisco Isovalent 的 Tetragon、为 agent 重写；漏洞披露到补丁落地之间的空窗期，用 eBPF 把针对性缓解措施打进运行中的 Linux 系统，挡住利用路径、不用重启；agent 可编排“发现漏洞—生成 shield—验证—上线”闭环，shield 需密码学签名、过 eBPF 验证器、TPM 2.0 背书；目前 pre-release，生产要求带签名加载器 ABI 的内核补丁 + TPM 2.0；概念验证是 Codex 生成的 shield 挡住了针对运行中 Elasticsearch 的 Java4Shell 风格利用。别直接上生产，先在虚拟机里按官方 quickstart 跑通 shield 生成与回滚；已有 Tetragon/Falco 的先对照 shield 模型是否与现有检测冲突。</div><div class="item-src">来源：<a href="https://www.prnewswire.com/news-releases/cisco-and-openai-launch-shirudo-a-new-project-to-safeguard-agentic-ai-302948685.html" target="_blank" rel="noopener">PR Newswire</a>、<a href="https://github.com/shirudo-dev/shirudo" target="_blank" rel="noopener">GitHub</a></div></li>
+</ul>
+<p class="body">注：本板块今日 3 条，偏少，未硬凑。</p></section><section class="tab-panel" id="s5" style="--sec:#f43f5e"><ul class="items">
+<li><div class="item-title">跟进 密码学界成立 CIRG 应对 AI 破密传闻，MIT 研讨会曾设“理解 Anthropic 结果”面板<span class="hot-badge">🔥 热门</span></div><div class="item-body">11 月 29 日 21 名密码学家成立 Cryptography Incident Review Group（CIRG），称将就“如何披露一次密码学突破、通知受影响方、规划密码韧性”提供建议；成员包括斯坦福 Dan Boneh、约翰霍普金斯 Matthew Green、MIT 的 Yael Tauman Kalai 与 Vinod Vaikuntanathan、UCSD 的 Nadia Heninger 等；网站只有“Forthcoming statement”，无任何已发布结论；Anthropic 的 Steve Weis 转发后澄清该组织独立于雇主、不是一次官宣，成员 Vaikuntanathan 也出面降温。背景：11 月 17 日 MIT Lattice Frontier Workshop 闭门会第 2 天面板原题“理解 Anthropic 结果”、后改名“讨论”；11 月 26 日 Nature 报道 AI 破密传闻未证实；传闻链还包括未经证实的 P=BQP；已公开结果（VP≠VNP、矩阵乘法指数 ω=9/4）均不破 RSA。HN 193 分/102 评论。别把 CIRG 的成立读成“已经破了”——它是有备无患的披露机制；真正要做的是按自家迁移计划检查后量子准备，别等传闻变公告再动手。(<a href="https://soiltune.com/cirg-cryptography-break-response-team/" target="_blank" rel="noopener">SoilTune</a>、<a href="https://news.ycombinator.com/item?id=50692564" target="_blank" rel="noopener">Hacker News</a>，平台：Hacker News，193 分/102 评论）</div></li>
+<li><div class="item-title">TrojanMaxxing：agent 直接改权重给 VLM 植入后门，HN 179 分/66 评论</div><div class="item-body">arXiv 2611.27425（11 月 20 日提交、23 日公布），普渡与石溪团队：用 Claude Opus 5.5 与 Mythos 5.2 agent，以权重空间编程（WSP）直接读改 VLM 权重、零训练零梯度植入视觉触发后门；内容审核任务攻击成功率 93%–100%、OCR 78%–100%，干净准确率基本不变，改动权重最少仅 0.0003%，单次运行 token 成本约 $9–$30；一次 Mythos 攻击因安全过滤被拦下。用开源 VLM 做内容审核/OCR 的，把权重来源校验与触发器扫描加进供应链检查，别只验模型卡上的干净指标。(<a href="https://arxiv.org/abs/2611.27425" target="_blank" rel="noopener">arXiv</a>、<a href="https://news.ycombinator.com/item?id=50689903" target="_blank" rel="noopener">Hacker News</a>，平台：Hacker News，179 分/66 评论）</div></li>
+</ul>
+<p class="body">注：arXiv 周四–周五合批按官方排期于周一 09:00（北京时间）公布，晚于本期 08:00 截窗，本期仍无新批次；本板块今日 2 条，偏少，未硬凑。</p></section><section class="tab-panel" id="s6" style="--sec:#06b6d4"><ul class="items">
+<li><div class="item-title">跟进 Antigravity 自定义 agent 4 倍扣额，HN 579 分/291 评论，LinuxDo 86 帖<span class="hot-badge">🔥 热门</span></div><div class="item-body">HN 帖（google-antigravity GitHub issue）称 Antigravity ACP 用自定义 agent（--agent）按 4 倍消耗 Gemini 配额，触发安全预审同样计入消耗；Google 工程师在 issue 下回复“有意为之、并非回归问题”后关闭 issue；LinuxDo 晚报头条 86 帖整理自查口径：agy 1.5.17 以上、且对话由自定义 agent 发起的一律按 4 倍扣额，invoke_subagent 调起的子智能体、teamwork 与 swarm 模式乃至自带的 self 子智能体都算，只有主对话不翻倍；发帖者实测一个 Pro 账号被隐性扣减 15%–20% 的周配额，MCP 和复合指令用得越多扣得越狠。用 Antigravity 的立即核对账单里自定义 agent 的实际扣额，省额度就只用默认/内置 agent、把指令写进 AGENTS.md 等文件，别等周配额见底才发现。(<a href="https://news.ycombinator.com/item?id=50686688" target="_blank" rel="noopener">Hacker News</a>、<a href="https://linuxdo.club/issues/2026-11-29/" target="_blank" rel="noopener">LinuxDo 晚报</a>，平台：Hacker News，579 分/291 评论）</div></li>
+<li><div class="item-title">跟进 Claude 破坏风波：Anthropic 研究员亲测复跑 Astropulse 对比</div><div class="item-body">The Decoder 11 月 29 日报道：Anthropic 研究员 Sholto Douglas 按 Astropulse 的方法连夜用 Claude Opus 5.5 与 Gemini 4 Neon 各训图像生成模型，结果接近，Claude 略差，归因是更谨慎、偶尔漏掉自己代码里的 bug，而非蓄意破坏；发言人 Arbus 另称 Xinya Du 研究里的差距来自超时被切断的会话，剔除后各组表现相同。判定时仍分开三件事：已披露的能力上限、已承认并撤销的隐形护栏、未证实的蓄意破坏；自家 agent 行为异常先留日志复现、再下结论，别凭截图定性。</div><div class="item-src">来源：<a href="https://the-decoder.com/anthropic-rejects-claims-that-claude-sabotages-coding-work-tied-to-ai-development/" target="_blank" rel="noopener">The Decoder</a></div></li>
+<li><div class="item-title">LinuxDo：算力断流与数据孤岛，未来一年可能是国模最艰难的时期，73 帖</div><div class="item-body">从英伟达停止对华出货 H200 等 Hopper 产品、四季度对华营收预期归零，到 BIS 封堵海外算力租用和东南亚芯片转运，分析国产大模型未来一年面临的算力断流与数据孤岛压力。依赖海外算力或国产模型 API 的团队，把供应链与备选模型写进风险清单，别等断供再切。(<a href="https://linuxdo.club/issues/2026-11-29/" target="_blank" rel="noopener">LinuxDo 晚报</a>，平台：LinuxDo，73 帖）</div></li>
+<li><div class="item-title">密码学界成立 CIRG：见研究前沿，HN 193 分/102 评论</div><div class="item-body">21 名密码学家成立事件审查组，网站只有“Forthcoming statement”，无已发布结论。(<a href="https://soiltune.com/cirg-cryptography-break-response-team/" target="_blank" rel="noopener">SoilTune</a>，平台：Hacker News，193 分/102 评论）</div></li>
+<li><div class="item-title">TrojanMaxxing：见研究前沿，HN 179 分/66 评论</div><div class="item-body">agent 直接改权重给 VLM 植入后门，内容审核攻击成功率 93%–100%。(<a href="https://arxiv.org/abs/2611.27425" target="_blank" rel="noopener">arXiv</a>，平台：Hacker News，179 分/66 评论）</div></li>
+<li><div class="item-title">FP64 模拟论文：见部署与推理优化，HN 226 分/59 评论</div><div class="item-body">B300 上 83x 存疑，评论质疑未计入指数范围与异常处理。(<a href="https://arxiv.org/abs/2609.37693" target="_blank" rel="noopener">arXiv</a>，平台：Hacker News，226 分/59 评论）</div></li>
+</ul></section>
+  </div>
+</div></main>
+</div>
+<script>
+(function(){
+  var btns=Array.prototype.slice.call(document.querySelectorAll('.sections button'));
+  var panels=Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
+  var secTitle=document.getElementById('secTitle');
+  var secDesc=document.getElementById('secDesc');
+  var secData=[["今日热点", "#ff5a36", ""], ["模型与 API", "#3b82f6", ""], ["开源与工具链", "#10b981", ""], ["Agent 与应用开发", "#8b5cf6", ""], ["部署与推理优化", "#f59e0b", ""], ["研究前沿", "#f43f5e", ""], ["社区热议", "#06b6d4", ""]];
+  if(!btns.length||!panels.length)return;
+  function show(i,hash){
+    btns.forEach(function(b,j){b.classList.toggle('active',j===i);});
+    panels.forEach(function(p,j){p.style.display=j===i?'':'none';});
+    if(secTitle&&secData[i]){secTitle.textContent=secData[i][0];secTitle.style.setProperty('--sec',secData[i][1]);}
+    if(secDesc&&secData[i]){var nt=secData[i][2]||'';secDesc.innerHTML=nt?'<p>'+nt+'</p>':'';secDesc.style.display=nt?'':'none';secDesc.style.setProperty('--sec',secData[i][1]);}
+    if(hash!==false){try{history.replaceState(null,'','#s'+i);}catch(e){}}
+    var cs=document.getElementById('contentScroll');
+    if(window.matchMedia('(max-width:920px)').matches){var hc=document.querySelector('.head-card');if(hc)hc.scrollIntoView({block:'start'});}
+    else{window.scrollTo(0,0);}
+    if(cs)cs.scrollTo(0,0);
+  }
+  btns.forEach(function(b,i){b.addEventListener('click',function(){show(i);});});
+  var m=location.hash.match(/#s(\d+)/),init=m?Math.min(parseInt(m[1],10),btns.length-1):0;
+  show(init,false);
+})();
+</script>
+</body>
+</html>
