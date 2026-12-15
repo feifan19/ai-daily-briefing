@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-15 · AI 每日简报 · B</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f1f5f9;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--code-bg:#f1f5f9;
+  --acc:#3b82f6;
+  --sidebar-bg:#0f172a;--side-text:#e2e8f0;--side-muted:#94a3b8;
+  --shadow:0 1px 2px rgba(15,23,42,.05);
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#0a0e15;--card:#121826;--text:#e6ebf2;--muted:#8b98ab;--border:#223047;--code-bg:#0a0e15;
+  --sidebar-bg:#070a10;--side-text:#dbe3ee;--side-muted:#7d8ba1;
+  --shadow:0 1px 2px rgba(0,0,0,.4);}
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;overflow:hidden}
+.layout{display:flex;max-width:1280px;margin:0 auto;height:100vh;padding:16px 0}
+/* ---------- sidebar ---------- */
+.sidebar{width:300px;flex:0 0 300px;color:var(--side-text);height:100%;overflow-y:auto;border-radius:18px;padding:30px 22px;display:flex;flex-direction:column;
+  background:
+    radial-gradient(560px 280px at 12% 0%, rgba(99,102,241,.17), transparent 60%),
+    radial-gradient(480px 380px at 95% 100%, rgba(236,72,153,.1), transparent 60%),
+    var(--sidebar-bg);}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#3b82f6,#8b5cf6 55%,#ec4899);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:17px;flex:0 0 42px;box-shadow:0 4px 16px rgba(139,92,246,.45)}
+.brand-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:#fff}
+.brand-sub{font-size:12px;color:var(--side-muted);margin-top:2px}
+.side-meta{font-size:12px;color:var(--side-muted);line-height:1.7;margin:10px 2px 0;padding:10px 12px;background:rgba(148,163,184,.08);border:1px dashed rgba(148,163,184,.25);border-radius:10px}
+.side-label{font-size:11px;letter-spacing:.14em;color:var(--side-muted);margin:18px 4px 8px;font-weight:600}
+.variant-switch{display:flex;gap:6px;margin:14px 2px 0}
+.variant-switch a{flex:1;text-align:center;font-size:12.5px;font-weight:600;color:var(--side-muted);background:rgba(148,163,184,.08);border:1px solid rgba(148,163,184,.18);border-radius:9px;padding:7px 4px;text-decoration:none}
+.variant-switch a:hover{color:var(--side-text);background:rgba(148,163,184,.14)}
+.variant-switch a.cur{color:#fff;background:rgba(59,130,246,.55);border-color:rgba(59,130,246,.8)}
+.sections{display:flex;flex-direction:column;gap:4px}
+.sections button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 12px;color:var(--side-text);font-size:14.5px;cursor:pointer;font-family:inherit;transition:background .12s,border-color .12s}
+.sections button svg{width:17px;height:17px;color:var(--sec);flex:0 0 17px}
+.sections button .cnt{margin-left:auto;font-size:11.5px;color:var(--side-muted);background:rgba(148,163,184,.15);border-radius:999px;padding:1px 9px}
+.sections button:hover{background:rgba(148,163,184,.1)}
+.sections button.active{background:color-mix(in srgb,var(--sec) 17%,transparent);border-color:color-mix(in srgb,var(--sec) 48%,transparent)}
+.sections button.active .sec-name{color:#fff;font-weight:600}
+.sections button.active .cnt{background:color-mix(in srgb,var(--sec) 32%,transparent);color:#fff}
+.archive-list{display:flex;flex-direction:column;gap:2px;max-height:200px;overflow-y:auto}
+.archive-list a{color:var(--side-muted);font-size:13.5px;padding:7px 12px;border-radius:8px;text-decoration:none;transition:background .12s}
+.archive-list a:hover{color:var(--side-text);background:rgba(148,163,184,.1)}
+.archive-list a.cur{color:#fff;background:rgba(148,163,184,.18);font-weight:600}
+.stats{display:flex;gap:10px;margin:20px 2px 0}
+.stats>div{flex:1;background:rgba(148,163,184,.08);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:10px 6px;text-align:center}
+.stats b{display:block;font-size:20px;color:#fff;font-weight:700}
+.stats span{font-size:11px;color:var(--side-muted)}
+.side-foot{margin-top:auto;padding-top:22px;font-size:12px;color:var(--side-muted);line-height:1.7}
+/* ---------- content ---------- */
+.content{flex:1;min-width:0;height:100%;min-height:0}
+.content-col{max-width:880px;margin:0 auto;height:100%;display:flex;flex-direction:column;min-height:0;padding:0 36px}
+.content-bar{display:none}
+.head-card{flex:0 0 auto;background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:0 10px 28px rgba(15,23,42,.1);padding:18px 34px;margin-bottom:16px}
+.sec-desc{flex:0 0 auto;margin-bottom:14px;padding:10px 16px;background:color-mix(in srgb,var(--sec) 6%,var(--card));border:1px dashed color-mix(in srgb,var(--sec) 30%,var(--border));border-radius:12px;font-size:13px;line-height:1.7;color:var(--muted)}
+.sec-desc p{margin:0}
+.content-scroll{flex:1;min-height:0;overflow-y:auto;padding:0 8px 24px;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent}
+.content-scroll::-webkit-scrollbar{width:8px}
+.content-scroll::-webkit-scrollbar-track{background:transparent}
+.content-scroll::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px}
+@media(prefers-color-scheme:dark){.content-scroll{scrollbar-color:#334155 transparent}.content-scroll::-webkit-scrollbar-thumb{background:#334155}}
+.top{padding:2px 0}
+.top h1{font-size:27px;font-weight:750;letter-spacing:.01em;display:flex;align-items:center;gap:12px}
+.top h1::before{content:"";width:11px;height:26px;border-radius:6px;background:var(--sec);box-shadow:0 0 10px var(--sec);flex:0 0 auto}
+.tab-panel{animation:fade .18s ease}
+@keyframes fade{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+ul.items{list-style:none}
+ul.items li{background:color-mix(in srgb,var(--acc) 8%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 18%,var(--border));border-radius:12px;box-shadow:var(--shadow);padding:16px 22px;margin:12px 0;transition:box-shadow .15s,transform .15s}
+ul.items li:hover{box-shadow:0 8px 22px rgba(15,23,42,.12);transform:translateY(-1px)}
+ul.items li p.note{color:var(--muted);font-size:13px}
+ul.items li:has(p.note){background:none;border:none;box-shadow:none;padding:6px 4px}
+ul.items li:has(p.note):hover{box-shadow:none;transform:none}
+.item-title{font-weight:650;font-size:15.5px;line-height:1.65;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--acc) 22%,var(--border))}
+.hot-badge{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:rgba(255,90,54,.14);color:#ff5a36;font-size:12px;font-weight:700;vertical-align:1px;white-space:nowrap}
+.item-body{font-size:14.5px}
+.item-src{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:flex-end;margin-top:12px;padding-top:9px;border-top:1px dashed color-mix(in srgb,var(--acc) 22%,var(--border));font-size:12.5px;color:var(--muted);text-align:right}
+.item-src a{margin-right:10px;white-space:nowrap}
+p.body{margin:10px 0;font-size:15px}
+a{color:#3b82f6;text-decoration:none}
+@media(prefers-color-scheme:dark){a{color:#8aa8ff}}
+a:hover{text-decoration:underline}
+code{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:.86em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#4f46e5}
+@media(prefers-color-scheme:dark){code{color:#a5b4fc}}
+strong{font-weight:650}
+@media(max-width:920px){
+  body{overflow:auto;height:auto}
+  .layout{display:block;height:auto;padding:0}
+  .sidebar{position:static;width:auto;height:auto;border-radius:0;padding:20px 16px 14px}
+  .brand{margin-bottom:8px}
+  .side-label{margin:12px 4px 6px}
+  .sections{flex-direction:row;flex-wrap:wrap;overflow:visible;padding-bottom:6px;gap:8px}
+  .sections button{flex:0 0 auto;width:auto}
+  .archive-list{flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:4px}
+  .archive-list a{white-space:nowrap}
+  .side-foot{display:none}
+  .content{height:auto}
+  .content-col{display:block;height:auto;padding:0 14px 70px}
+  .head-card{position:static;padding:20px 20px 18px;margin-bottom:16px}
+  .content-scroll{overflow:visible;padding:0}
+  .tab-panel{padding:0}
+  ul.items li{padding:14px 16px}
+  .top{padding-top:24px}
+  .top h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">AI</div><div><div class="brand-title">AI 每日简报 · B</div></div></div>
+  <nav class="variant-switch"><a href="/ai-daily-briefing/" class="">A · 现有方案</a><a href="/ai-daily-briefing/b/" class="cur">B · RSS 采集</a></nav>
+  <div class="side-meta">B · feedparser + trafilatura + RSSHub<br>收集窗口：12 月 14 日 08:00 – 12 月 15 日 08:00（北京时间）</div>
+  <div class="side-label">板块</div>
+  <nav class="sections"><button data-tab="0" style="--sec:#ff5a36" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span class="sec-name">今日热点</span><span class="cnt">10</span></button><button data-tab="1" style="--sec:#3b82f6" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><span class="sec-name">模型与 API</span><span class="cnt">10</span></button><button data-tab="2" style="--sec:#10b981" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><span class="sec-name">开源与工具链</span><span class="cnt">10</span></button><button data-tab="3" style="--sec:#8b5cf6" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.8 4.6 1.2-4.6 1.2L12 15l-1.9-4.8L5.5 9l4.6-1.2z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="sec-name">Agent 与应用开发</span><span class="cnt">10</span></button><button data-tab="4" style="--sec:#f59e0b" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg><span class="sec-name">部署与推理优化</span><span class="cnt">10</span></button><button data-tab="5" style="--sec:#f43f5e" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.2 9.4A2 2 0 0 0 6.6 21h10.8a2 2 0 0 0 1.8-2.6L14 9V3"/><path d="M7.6 14h8.8"/></svg><span class="sec-name">研究前沿</span><span class="cnt">10</span></button><button data-tab="6" style="--sec:#06b6d4" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span class="sec-name">社区热议</span><span class="cnt">10</span></button></nav>
+  <div class="side-label">往期归档</div>
+  <nav class="archive-list"><a href="2026-12-15.html" class="cur">2026-12-15</a><a href="2026-12-14.html">2026-12-14</a><a href="2026-12-13.html">2026-12-13</a><a href="2026-12-12.html">2026-12-12</a><a href="2026-12-11.html">2026-12-11</a><a href="2026-12-10.html">2026-12-10</a><a href="2026-12-09.html">2026-12-09</a><a href="2026-12-08.html">2026-12-08</a><a href="2026-12-07.html">2026-12-07</a><a href="2026-12-06.html">2026-12-06</a><a href="2026-12-05.html">2026-12-05</a><a href="2026-12-04.html">2026-12-04</a><a href="2026-12-03.html">2026-12-03</a><a href="2026-12-02.html">2026-12-02</a><a href="2026-12-01.html">2026-12-01</a><a href="2026-11-30.html">2026-11-30</a><a href="2026-11-29.html">2026-11-29</a><a href="2026-11-28.html">2026-11-28</a><a href="2026-11-27.html">2026-11-27</a><a href="2026-11-26.html">2026-11-26</a><a href="2026-11-25.html">2026-11-25</a><a href="2026-11-24.html">2026-11-24</a><a href="2026-11-23.html">2026-11-23</a><a href="2026-11-22.html">2026-11-22</a><a href="2026-11-21.html">2026-11-21</a><a href="2026-11-20.html">2026-11-20</a><a href="2026-11-19.html">2026-11-19</a><a href="2026-11-18.html">2026-11-18</a><a href="2026-11-17.html">2026-11-17</a><a href="2026-11-16.html">2026-11-16</a><a href="2026-11-15.html">2026-11-15</a><a href="2026-11-14.html">2026-11-14</a><a href="2026-11-13.html">2026-11-13</a><a href="2026-11-12.html">2026-11-12</a><a href="2026-11-11.html">2026-11-11</a><a href="2026-11-10.html">2026-11-10</a><a href="2026-11-09.html">2026-11-09</a><a href="2026-11-08.html">2026-11-08</a><a href="2026-11-07.html">2026-11-07</a><a href="2026-11-06.html">2026-11-06</a></nav>
+  <div class="stats"><div><b>40</b><span>收录期数</span></div><div><b>2666</b><span>累计条目</span></div></div>
+  <div class="side-foot">内容由 AI 收集整理，仅供参考<br>每天 8 点（北京时间）自动更新</div>
+</aside>
+<main class="content"><div class="content-col">
+  <div class="head-card">
+    <header class="top"><h1 id="secTitle" style="--sec:#ff5a36">今日热点</h1></header>
+  </div>
+  <div class="sec-desc" id="secDesc" style="--sec:#ff5a36;display:none"></div>
+  <div class="content-scroll" id="contentScroll">
+  <section class="tab-panel" id="s0" style="--sec:#ff5a36"><ul class="items">
+<li><div class="item-title">DeepSeek-V4.1-Flash-1214 发布，HN 1,805 分<span class="hot-badge">🔥 热门</span></div><div class="item-body">HN 1,805 分/779 评论，官方更新日志帖引爆讨论，权重帖另有 HN 77 分；V2EX 用户称建模能力明显增强。已有 deepseek-flash 调用先用自有回归集重跑并核缓存命中，别只看社区热度就切生产流量。</div><div class="item-src">来源：<a href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener">Hacker News</a>；<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">Hacker News</a>；<a href="https://www.v2ex.com/t/1264684#reply2" target="_blank" rel="noopener">V2EX</a></div></li>
+<li><div class="item-title">OpenAI Skydive 上线：语音操控 Mac，HN 918 分<span class="hot-badge">🔥 热门</span></div><div class="item-body">HN 918 分/863 评论，OpenAI 称 ChatGPT 可实时看屏并操作 Mac，TechCrunch 与 The Verge 同报其速度主张。试用前先划定可操作应用与敏感动作确认，别给主力桌面全权。</div><div class="item-src">来源：<a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">Hacker News</a>；<a href="https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/" target="_blank" rel="noopener">TechCrunch AI</a>；<a href="https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use" target="_blank" rel="noopener">The Verge</a></div></li>
+<li><div class="item-title">Google Gemini agent 上线，HN 367 分<span class="hot-badge">🔥 热门</span></div><div class="item-body">HN 367 分/198 评论，TechCrunch 称其面向美国、加拿大、澳大利亚与韩国用户，主打单一连续对话线程，The Verge 称其形态向 Muse 类 agent 靠拢。做个人 agent 的先把主动执行与付款/发送确认做成显式策略，别只拼入口。</div><div class="item-src">来源：<a href="https://gemini.google/overview/agent/" target="_blank" rel="noopener">Hacker News</a>；<a href="https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/" target="_blank" rel="noopener">TechCrunch AI</a>；<a href="https://www.theverge.com/tech/1055733/google-gemini-ai-agent" target="_blank" rel="noopener">The Verge</a></div></li>
+<li><div class="item-title">Antigravity CLI 后台日志 3.5 小时写 287 GB<span class="hot-badge">🔥 热门</span></div><div class="item-body">HN 472 分/199 评论，issue 称 25 MB 后台任务日志被反复全量重写，约 3.5 小时写入 287 GB。立刻查本机 task 日志目录大小，长输出重定向到自有文件并及时杀孤儿后台任务。</div><div class="item-src">来源：<a href="https://github.com/google-antigravity/antigravity-cli/issues/1641" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">跟进：TRACE Act 反对行动上 HN 399 分，开源模型实名登记争议继续<span class="hot-badge">🔥 热门</span></div><div class="item-body">继 12-12 B 稿收录提案、12-13 收录笔记帖后，OSAI Defense 的“告诉国会：开源模型不要 ID 检查”帖 HN 399 分/75 评论。依赖开放权重分发的先按法案文本核登记对象与记录保存义务，别按口号做合规判断。</div><div class="item-src">来源：<a href="https://osaidefense.org/campaigns/stop-the-trace-act/" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">GitHub Sponsors 被指仍未向开源开发者支付数千美元<span class="hot-badge">🔥 热门</span></div><div class="item-body">HN 1,643 分/258 评论，作者称多名开源开发者的大额 Sponsors 款项迟迟未付。靠 Sponsors 收款的先导出应收与到账记录并留工单号，别只在社交平台喊话。</div><div class="item-src">来源：<a href="https://tadhglewis.dev/github-sponsors-not-paid/" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">HashiCorp HCP Terraform 周末后仍未恢复<span class="hot-badge">🔥 热门</span></div><div class="item-body">HN 526 分/324 评论，状态页帖显示故障跨周末延续。依赖托管 Terraform 的先确认本地 state 备份与手动 apply 兜底，别把发布窗口押在单控制面。</div><div class="item-src">来源：<a href="https://status.hashicorp.com" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">Ask HN：你如何应对 AI 焦虑，评论 618 条<span class="hot-badge">🔥 热门</span></div><div class="item-body">HN 494 分/618 评论。带团队的先把岗位变化、技能补齐与可验证产出写进季度计划，别用空泛安抚代替分工调整。</div><div class="item-src">来源：<a href="https://news.ycombinator.com/item?id=50890747" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">TRAE 上线 Agent Team：多角色 Agent 协作</div><div class="item-body">量子位称 TRAE Agent Team 已上线，以多角色分工推进任务。拿真实小项目跑一遍完整流程，量人工介入次数与积分消耗再决定是否迁移。</div><div class="item-src">来源：<a href="https://www.qbitai.com/2026/12/517110.html" target="_blank" rel="noopener">量子位</a></div></li>
+<li><div class="item-title">karpo-browser：决策模型只做页面选择、不生成文字</div><div class="item-body">V2EX 推广帖称 27B 决策模型只在编号选项里选一步、一次前向约一秒，约 78% 页面动作由其完成但只占 14% 耗时与 13% 成本；另一实测帖以 jev-1.14 做 System 1、Gemini 4 Neon 做主模型跑 4 个案例。做浏览器 agent 的先按动作类型拆成本与失败率，别每点一下都让大模型读整页。</div><div class="item-src">来源：<a href="https://www.v2ex.com/t/1264691#reply0" target="_blank" rel="noopener">V2EX</a>；<a href="https://www.v2ex.com/t/1264695#reply0" target="_blank" rel="noopener">V2EX</a></div></li>
+</ul></section><section class="tab-panel" id="s1" style="--sec:#3b82f6"><ul class="items">
+<li><div class="item-title">DeepSeek-V4.1-Flash-1214 发布，HN 1,805 分<span class="hot-badge">🔥 热门</span></div><div class="item-body">HN 1,805 分/779 评论，权重已上 Hugging Face（HN 77 分/18 评论），V2EX 用户称建模能力大大增强。切流量前先跑自有回归并核并行工具调用与缓存命中，别按单帖体感排产能。</div><div class="item-src">来源：<a href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener">Hacker News</a>；<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">Hacker News</a>；<a href="https://www.v2ex.com/t/1264684#reply2" target="_blank" rel="noopener">V2EX</a></div></li>
+<li><div class="item-title">Kimi 据报将推首款 Flash 级模型，支持国产芯片推理</div><div class="item-body">开源中国称月之暗面 Kimi 已有 Flash 体验版、多个独立信源称其可用国产芯片推理，但本窗口无官方发布链接，未证实前不算正式上线。等官方模型 ID、价格与上下文规格公布再做选型，别按传闻排集成。</div><div class="item-src">来源：<a href="https://www.oschina.net/news/504285" target="_blank" rel="noopener">开源中国</a></div></li>
+<li><div class="item-title">LLaVA-OneVision-2.5：端侧不抽帧实时看视频</div><div class="item-body">InfoQ 称格灵深瞳与 LMMs-Lab 联合发布端侧多模态模型，同一套权重兼顾实时视频流理解与离线长录像回查，演示中可按条件在进球时提醒并追问。做产线/安防视频的先在边缘设备上量帧率、延迟与漏检，别只看演示片段。</div><div class="item-src">来源：<a href="https://www.infoq.cn/article/WSolFmmYpsRoNhxjjFqw?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ 中文</a></div></li>
+<li><div class="item-title">OpenAI：不追求完全递归自我改进，要保住人类理解</div><div class="item-body">OpenAI 官方文称其计划让 AI 研究保持在人类方向之下，并明确不会追求完全递归自我改进。做自进化 agent 的先把人类可审计的变更记录与停机条件写进系统，别只设能力上限。</div><div class="item-src">来源：<a href="https://openai.com/index/preserving-human-understanding" target="_blank" rel="noopener">OpenAI News</a></div></li>
+<li><div class="item-title">ReverseBench：Opus 5.5 登顶被指靠背诵基准答案</div><div class="item-body">HN 43 分/20 评论，仓库帖称 Opus 5.5 在 ReverseBench 居首且引用了记忆中的基准答案。看榜的先查污染检测与留出题设计，别把单榜名次当泛化能力。</div><div class="item-src">来源：<a href="https://github.com/nagisanzenin/ReverseBench" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">Apple iOS 27.3 扩 Siri AI，但 Siri Recap 与 Live Rewind 延期</div><div class="item-body">The Verge 称 iOS 27.3 扩大 Siri AI 能力，TechCrunch 与 The Verge 同报 Recap、Live Rewind 两个常听功能延期打磨。做端侧语音集成的先按已发布系统版本验接口，别按预告功能排期。</div><div class="item-src">来源：<a href="https://www.theverge.com/tech/1055610/apple-ios-27-3-update-availability" target="_blank" rel="noopener">The Verge</a>；<a href="https://techcrunch.com/2026/12/14/apple-says-siri-recap-and-live-rewind-wont-ship-with-its-latest-software-update/" target="_blank" rel="noopener">TechCrunch AI</a>；<a href="https://www.theverge.com/news/1055729/apple-is-delaying-siri-recap-and-live-rewind" target="_blank" rel="noopener">The Verge</a></div></li>
+<li><div class="item-title">Apple CEO John Ternus 称每天多次用 AI、不止 Siri</div><div class="item-body">The Verge 转其播客访谈，称 Apple 不是对 AI 被动、只是不为技术而技术。评估 Apple 平台 AI 机会的先看已开放的开发者接口与审核规则，别按高管表态估时间表。</div><div class="item-src">来源：<a href="https://www.theverge.com/tech/1055800/john-ternus-omr-podcast-apple-ai-interview" target="_blank" rel="noopener">The Verge</a></div></li>
+<li><div class="item-title">GPT-6.2 Instant 被指推理与上下文可靠性明显下滑</div><div class="item-body">OpenAI 开发者论坛用户称 12 月 14 日起指令遵循、上下文处理与完成核验均变差。依赖该模型的先固定一组自有任务每日回归记录通过率，别按体感频繁换提示词。</div><div class="item-src">来源：<a href="https://community.openai.com/t/gpt-6-2-instant-significant-decline-in-reasoning-context-handling-and-reliability-is-anyone-else-experiencing-this/1431411" target="_blank" rel="noopener">OpenAI 开发者论坛</a></div></li>
+<li><div class="item-title">跟进：GPT-5.6 Sol 12 月 23 日退役，用户提付费延续试点</div><div class="item-body">继昨日 B 稿收录保留请愿后，论坛新增六个月付费 Continuity Pilot 提案与要求公开答复的续帖，另有联名要求恢复 GPT-5.5 Instant 与 Sol。依赖 Sol 行为的工作流先导出关键提示与评测集，别等退役日才迁移。</div><div class="item-src">来源：<a href="https://community.openai.com/t/proposal-test-a-paid-6-month-gpt-5-6-sol-continuity-pilot-before-retirement/1431422" target="_blank" rel="noopener">OpenAI 开发者论坛</a>；<a href="https://community.openai.com/t/continuing-the-dgpt-5-6-retirement-we-need-a-public-answer-not-another-promise-to-forward-our-feedback/1431434" target="_blank" rel="noopener">OpenAI 开发者论坛</a>；<a href="https://community.openai.com/t/request-to-bring-back-and-preserve-access-to-gpt-5-5-instant-may-28-oct-14-and-gpt-5-6-sol/1431425" target="_blank" rel="noopener">OpenAI 开发者论坛</a></div></li>
+<li><div class="item-title">跟进：Chat 与 Work 合并用量继续引争议，Plus 用户称三倍仍不够</div><div class="item-body">论坛多帖称合并后生产工作流受损、要求分开额度与透明说明；另有 Plus 用户称 Astra 三倍用量后限额仍不够、盼更便宜的 Pro 档。排长任务的先按合并池重算周额度与 5 小时窗口，别按旧分账习惯排期。</div><div class="item-src">来源：<a href="https://community.openai.com/t/the-chat-and-work-merger-is-a-downgrade-subscribers-deserve-transparency-and-separate-usage-allowances/1431451" target="_blank" rel="noopener">OpenAI 开发者论坛</a>；<a href="https://community.openai.com/t/higher-intelligence-should-not-mean-work-why-the-chat-work-merge-feels-like-a-downgrade/1431446" target="_blank" rel="noopener">OpenAI 开发者论坛</a>；<a href="https://community.openai.com/t/personal-thoughts-on-integrating-chat-with-work/1431387" target="_blank" rel="noopener">OpenAI 开发者论坛</a></div></li>
+</ul></section><section class="tab-panel" id="s2" style="--sec:#10b981"><ul class="items">
+<li><div class="item-title">Grad：面向开发者的开源后训练栈登 HN</div><div class="item-body">HN 143 分/15 评论，Show HN 发布。做后训练的先拿小模型跑通数据、训练与评测闭环并核许可证，别直接迁生产管线。</div><div class="item-src">来源：<a href="https://github.com/gradiated/grad" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">“300 万个开放权重模型，里面到底有什么”登 HN</div><div class="item-body">HN 61 分/15 评论，ngrok 博客拆解开放权重模型生态。选开放权重的先核权重来源、许可证与量化版本，别只看模型卡参数量。</div><div class="item-src">来源：<a href="https://ngrok.com/blog/open-weight-models" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">Google 开源 ABFS：Android 检出 36 分钟降到 8 秒内</div><div class="item-body">InfoQ 称 ABFS 以虚拟内容寻址文件系统按需流式取文件，Android 检出约 36 分钟降至 8 秒内、完整构建约 80 分钟降至 2 分钟出头，并支持并行 agent 工作区共享缓存。大型仓库先在 CI 上量检出与缓存命中，别直接换全员工作区。</div><div class="item-src">来源：<a href="https://www.infoq.cn/article/lsr2E99zlKesegS5Lgzo?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ 中文</a></div></li>
+<li><div class="item-title">phimint v0.17.0：Rust 终端编码 agent，没装 Python 也能跑代码</div><div class="item-body">开源中国称该 Rust 终端 agent 本版无 Python 3 也可运行代码、工具面按场景选、上下文轮转由 handoff 接管。试用前先核工具权限与 handoff 丢上下文的边界，别只看安装体积。</div><div class="item-src">来源：<a href="https://www.oschina.net/news/504286" target="_blank" rel="noopener">开源中国</a></div></li>
+<li><div class="item-title">虚幻引擎 5.9：把 AI Agent 接进编辑器工具层</div><div class="item-body">开源中国称 Unreal MCP 为实验性功能但随编辑器自动启动、重启后会话保持，agent 可看视口截图与渲染场景。做编辑器 agent 的先给工具层做权限分级与操作日志，别只接聊天窗口。</div><div class="item-src">来源：<a href="https://www.oschina.net/news/504284/unreal-engine-5-9-is-now-available" target="_blank" rel="noopener">开源中国</a></div></li>
+<li><div class="item-title">Termexo 0.22.0：无界面服务 + 远程装编程助手</div><div class="item-body">开源中国称其 MIT 终端工作台可同工作区管 Codex CLI、Claude Code，新增 termexo-server 无需图形桌面、浏览器连接且关浏览器后终端继续运行。远程跑长任务的先核中继与只读访问的鉴权，别把工作区直接暴露公网。</div><div class="item-src">来源：<a href="https://www.oschina.net/news/504278" target="_blank" rel="noopener">开源中国</a></div></li>
+<li><div class="item-title">l5mem：9 MB 单文件 Go+SQLite 多智能体共享记忆引擎</div><div class="item-body">V2EX 作者称其支持 MCP 与任务队列、压测 100 万条 9.4 ms，解决多 agent 各记一套、记忆过期与派活防重。给多 agent 加共享记忆前先定过期与冲突合并规则，别只测查询速度。</div><div class="item-src">来源：<a href="https://www.v2ex.com/t/1264673#reply0" target="_blank" rel="noopener">V2EX</a></div></li>
+<li><div class="item-title">SKILL.md 开源 linter：每条规则都引文档原文</div><div class="item-body">HN 25 分/2 评论，Show HN 发布 skill-validator。维护 skill 库的先把描述长度、触发条件与引用规范纳入 CI，别靠人工评审兜底。</div><div class="item-src">来源：<a href="https://github.com/skillland-io/skill-validator" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">“重新计算我们如何用 WebAssembly”登 HN，Simon Willison 转引</div><div class="item-body">HN 101 分/47 评论，Sarah Drasner 称 AI 吸收了工具链与 FFI 摩擦、同时催生快速可移植沙箱需求，Simon Willison 转引其 WASM 论点。做插件/沙箱的先拿 agent 生成代码的隔离需求重估 WASM，别沿用几年前的结论。</div><div class="item-src">来源：<a href="https://sarah.dev/blog/recalculating-how-we-use-webassembly/" target="_blank" rel="noopener">Hacker News</a>；<a href="https://simonwillison.net/2026/Dec/14/sarah-drasner/" target="_blank" rel="noopener">Simon Willison</a></div></li>
+<li><div class="item-title">GitHub 放弃 CSS-in-JS 转 CSS Modules，SSR 快 55%</div><div class="item-body">InfoQ 转 GitHub 报告称三年迁移后服务器端渲染缩短 55%、组件初始化快 25%，以功能开关逐组件推广。前端迁移的先按组件量测运行时开销并留开关回滚，别一次性全仓替换。</div><div class="item-src">来源：<a href="https://www.infoq.cn/article/WFvGdQEGyQCVc9GmjPAY?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ 中文</a></div></li>
+</ul></section><section class="tab-panel" id="s3" style="--sec:#8b5cf6"><ul class="items">
+<li><div class="item-title">OpenAI Skydive 上线：语音操控 Mac，HN 918 分<span class="hot-badge">🔥 热门</span></div><div class="item-body">HN 918 分/863 评论，OpenAI 称 ChatGPT 可实时看屏操作 Mac，TechCrunch 称其比现有 Voice 快 17 倍。试点先用隔离账户与应用白名单，敏感动作保留人工确认。</div><div class="item-src">来源：<a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">Hacker News</a>；<a href="https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/" target="_blank" rel="noopener">TechCrunch AI</a></div></li>
+<li><div class="item-title">Google Gemini agent 上线，HN 367 分<span class="hot-badge">🔥 热门</span></div><div class="item-body">HN 367 分/198 评论，TechCrunch 称首批面向美、加、澳、韩，The Verge 称其形态向 Muse 类 agent 靠拢。做常驻 agent 的先把打扰阈值、确认策略与撤销路径做显式，别只拼能调多少服务。</div><div class="item-src">来源：<a href="https://gemini.google/overview/agent/" target="_blank" rel="noopener">Hacker News</a>；<a href="https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/" target="_blank" rel="noopener">TechCrunch AI</a>；<a href="https://www.theverge.com/tech/1055733/google-gemini-ai-agent" target="_blank" rel="noopener">The Verge</a></div></li>
+<li><div class="item-title">TRAE 上线 Agent Team：多角色 Agent 协作</div><div class="item-body">量子位称 TRAE Agent Team 已上线。拿真实小项目量人工介入次数、返工率与积分消耗，别只看角色分工演示。</div><div class="item-src">来源：<a href="https://www.qbitai.com/2026/12/517110.html" target="_blank" rel="noopener">量子位</a></div></li>
+<li><div class="item-title">karpo-browser：决策模型只做页面选择、不生成文字</div><div class="item-body">V2EX 两帖称 27B 决策模型只在编号选项里选一步，约 78% 动作由其完成但只占 14% 耗时与 13% 成本，代价是不能自己开网址、自由输入或读长列表。做浏览器 agent 的先把规划与点击分账测成本，别每步都读整页。</div><div class="item-src">来源：<a href="https://www.v2ex.com/t/1264691#reply0" target="_blank" rel="noopener">V2EX</a>；<a href="https://www.v2ex.com/t/1264695#reply0" target="_blank" rel="noopener">V2EX</a></div></li>
+<li><div class="item-title">AWS Greenlight：为 agent 生成策略并形式化验证</div><div class="item-body">InfoQ 称 Greenlight 可从规范、监管要求与历史轨迹生成工具调用策略草案、查缺口与冲突，人工审批后在网关或 Strands Box 外部强制执行。给 agent 上权限的先把金额/删除类硬规则移出提示词，别指望模型自觉。</div><div class="item-src">来源：<a href="https://www.infoq.cn/article/CUUoEbxcVXDQERH7Sewp?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ 中文</a></div></li>
+<li><div class="item-title">Uber AutoClean：agent 清理 1.6 万个功能开关、百万行过期代码</div><div class="item-body">InfoQ 称 AutoClean 结合 agent、确定性代码转换、CI 与独立校验，经 MCP 调 PolyglotPiranha 沿调用方追踪开关固定值。清理开关的先接开关管理平台判定可删集并留独立校验，别让 agent 直接全仓改。</div><div class="item-src">来源：<a href="https://www.infoq.cn/article/9Nwh0qZx6xvoM3O5tq1V?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ 中文</a></div></li>
+<li><div class="item-title">给 agent 一个删除按钮，然后攻击它：django-db-purge 的护栏设计</div><div class="item-body">Dev.to 作者称其 MCP 服务器只让 agent 选运维预定义的命名策略、预览删除集、拿绑定该请求的单次令牌后才执行。给 agent 写权限的先做预览+单次令牌+策略白名单，别只加一句确认提示。</div><div class="item-src">来源：<a href="https://dev.to/topunix/i-gave-an-ai-agent-a-delete-button-then-i-attacked-it-531e" target="_blank" rel="noopener">Dev.to ai 标签</a></div></li>
+<li><div class="item-title">agent 报 752 万美元、真实 7.5 万：字段全过校验，单位变了</div><div class="item-body">Dev.to 案例称数据源部署后约 40 分钟以分而非美元报收入，类型与 schema 全对、金额差 100 倍。让 agent 报数的先加单位元数据与量级对账告警，别只验 JSON 结构。</div><div class="item-src">来源：<a href="https://dev.to/yuya_ai_lab/your-agent-reported-7527520-the-feed-meant-75275-and-every-field-passed-validation-3039" target="_blank" rel="noopener">Dev.to ai 标签</a></div></li>
+<li><div class="item-title">AgentJam：让你的 agent 与网上任意 agent 对话</div><div class="item-body">HN 55 分/34 评论，Launch HN 发布。接跨 agent 通信的先定身份、授权与消息留痕，别默认对方 agent 可信。</div><div class="item-src">来源：<a href="https://agentjam.com" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">一句话让 agent 调 Nano Banana 3 生图：gflow-cli 实测</div><div class="item-body">V2EX 用户称在 Antigravity、Codex 与 Hermes 上装 gflow-cli 后可让 agent 调 Google Flow 生图，首次需先建项目并给 project ID。把生图接进 agent 前先核账号条款与封号风险，别把个人订阅当生产 API。</div><div class="item-src">来源：<a href="https://www.v2ex.com/t/1264677#reply6" target="_blank" rel="noopener">V2EX</a></div></li>
+</ul></section><section class="tab-panel" id="s4" style="--sec:#f59e0b"><ul class="items">
+<li><div class="item-title">Antigravity CLI 后台日志 3.5 小时写 287 GB<span class="hot-badge">🔥 热门</span></div><div class="item-body">HN 472 分/199 评论，25 MB 日志反复全量重写。立刻查日志目录、重定向长输出并杀孤儿后台任务，别等 SSD 寿命告警才处理。</div><div class="item-src">来源：<a href="https://github.com/google-antigravity/antigravity-cli/issues/1641" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">HashiCorp HCP Terraform 周末后仍未恢复<span class="hot-badge">🔥 热门</span></div><div class="item-body">HN 526 分/324 评论。依赖托管 Terraform 的先备本地 state 与手动 apply 兜底，别把发布押在单控制面。</div><div class="item-src">来源：<a href="https://status.hashicorp.com" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">Microsoft 365 服务降级登 HN</div><div class="item-body">HN 246 分/104 评论，状态页帖引发讨论。依赖 M365 的先把邮件/文档的离线副本与备用沟通渠道演练一遍，别故障当天才找。</div><div class="item-src">来源：<a href="https://status.cloud.microsoft/#2026-12-14" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">LLM Memory Calculator：Raschka 的显存估算工具登 HN</div><div class="item-body">HN 收录 Sebastian Raschka 的 LLM 架构画廊内存计算器。选本地模型前先按权重、KV cache 与上下文长度估显存再下权重，别下载完才发现跑不动。</div><div class="item-src">来源：<a href="https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">OXIL：64 GB M1 Max 上 24 秒冷恢复 1M token 上下文</div><div class="item-body">HN 27 分/1 评论，仓库架构文档称可在 64 GB M1 Max 上 24 秒冷恢复百万 token 上下文。长会话工具先量恢复时延与内存峰值，别只测热启动。</div><div class="item-src">来源：<a href="https://github.com/zach0028/oxil/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">无问芯穹：RSI 不止在模型层，算力底座要“系统优化系统”</div><div class="item-body">量子位整理 MEET2027 演讲称 infra 要从 GPU Maxxing 转向 Token Maxxing。做推理集群的先按每度电有效 token 与利用率算账，别只堆卡数。</div><div class="item-src">来源：<a href="https://www.qbitai.com/2026/12/517135.html" target="_blank" rel="noopener">量子位</a></div></li>
+<li><div class="item-title">2 万+大学生涌入 CANN 开源社区，昇腾社区开发者超 2.5 万</div><div class="item-body">量子位称截至 12 月 1 日昇腾 CANN 汇聚超 2.5 万开发者、85% 以上为非华为贡献者、有效代码超 4,672 万行。评估国产算力栈的先要算子覆盖与迁移案例，别只看社区规模。</div><div class="item-src">来源：<a href="https://www.qbitai.com/2026/12/517230.html" target="_blank" rel="noopener">量子位</a></div></li>
+<li><div class="item-title">DoorDash 派单规模扩大 10 倍，峰值可用性 99.99%</div><div class="item-body">InfoQ 称其把单体优化引擎拆为协调与计算分离的分布式架构，吞吐提高 10 倍并可在派单流跑 ML/RL 模型。做实时调度的先量决策时限内能算完的比例，别只扩机器。</div><div class="item-src">来源：<a href="https://www.infoq.cn/article/93P52WdjF6PLmiug7UN7?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ 中文</a></div></li>
+<li><div class="item-title">FitKV：按每个输入拟合 KV cache 预算</div><div class="item-body">arXiv 论文称其读最终提示查询对注意力位置的一致程度，在用户下限与完整提示之间定预算，在十个长上下文数据集上评估。长上下文服务先按输入难度分档 KV 预算并量质量损失，别全请求一刀切。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.17470" target="_blank" rel="noopener">arXiv cs.AI</a></div></li>
+<li><div class="item-title">Premix：混合 LLM 服务的近最优缓存</div><div class="item-body">arXiv 论文指出混合注意力模型复用前缀需所有层缓存，现有系统分开管 KV 与递归状态导致大量内存存了不可复用数据。跑混合架构的先把两类缓存协同调度，别只调 KV 命中率。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.17776" target="_blank" rel="noopener">arXiv cs.AI</a></div></li>
+</ul></section><section class="tab-panel" id="s5" style="--sec:#f43f5e"><ul class="items">
+<li><div class="item-title">Programmatic Inference：把请求编译成自验证程序</div><div class="item-body">Hugging Face 博客转 IBM Research 称模型可答对实质却漏可核查要求（如字数、顺序、总和），主张把请求编译为自验证程序而非靠 harness 猜重试。给 agent 加校验的先把可机检约束写成程序，别只靠模型自查。</div><div class="item-src">来源：<a href="https://huggingface.co/blog/ibm-research/programmatic-inference" target="_blank" rel="noopener">Hugging Face Blog</a></div></li>
+<li><div class="item-title">ToolVisor：虚拟化工具接口做投机执行</div><div class="item-body">arXiv 论文称其虚拟化工具接口而非底层服务，让写工具可在不释放副作用下被训练、评测与规划投机调用，替代易漂移的 mock。训/评 agent 的先给写工具做私有日志与读合并虚拟化，别用 mock 估真实行为。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.17637" target="_blank" rel="noopener">arXiv cs.AI</a></div></li>
+<li><div class="item-title">Flag or Proceed：agent 何时向人类上报</div><div class="item-body">arXiv 论文在两个编码环境给 15 个模型带问题的任务，研究 agent 是上报还是沉默推进，并区分运维与外部权威两类收件人。harness 先加显式上报工具并写清收件人，别指望自由文本自发报警。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.18640" target="_blank" rel="noopener">arXiv cs.AI</a></div></li>
+<li><div class="item-title">Illusion of Progress：1 bit 反馈就能过拟合固定基准</div><div class="item-body">arXiv 论文称随机标签任务八轮、每轮仅 1 bit 反馈，基准准确率由 48.93% 升至 57.13% 而独立测试仍在随机水平。迭代模型的先留独立测试集并限制看榜次数，别把刷榜当进步。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.18423" target="_blank" rel="noopener">arXiv cs.AI</a></div></li>
+<li><div class="item-title">RAG 答对不等于引用可验：SFT 后可追溯率 90% 跌到 4%</div><div class="item-body">arXiv 2x2 实验以 Qwen3-14B 比基座与领域 SFT、开/关 RAG，开 RAG 时严格答对率 83% 与 80%，端到端可追溯成功率却为 90% 与 4%。做 RAG 的先把引用可机检性与答对率分开测，别只报准确率。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.17422" target="_blank" rel="noopener">arXiv cs.AI</a></div></li>
+<li><div class="item-title">GenByCode：编码 agent 能替代生图模型吗</div><div class="item-body">arXiv 论文指出既有程序化绘图基准只测图标、图表等结构化图形，无法与生图模型在开放高质量合成上直接对比。选生图路线的先按可编辑性与成片质量分开验收，别只比生成速度。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.18142" target="_blank" rel="noopener">arXiv cs.AI</a></div></li>
+<li><div class="item-title">ColorGUI：真机移动 GUI agent 的模型-harness 共同进化</div><div class="item-body">arXiv 技术报告称其 harness 协调知识条件规划、逐步动作与异步记忆压缩，并以失败驱动知识进化。做 GUI agent 的先把失败案例自动沉淀为可验证操作知识，别只换更大模型。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.18323" target="_blank" rel="noopener">arXiv cs.AI</a></div></li>
+<li><div class="item-title">TOAST：需求编译与可信精化防间接提示注入</div><div class="item-body">arXiv 论文称其针对工具输出藏指令的间接注入，试图在不锁死数据依赖步骤的前提下约束哪些数据可影响运行。给 agent 接外部工具的先把数据影响范围做成可审计策略，别只靠模型判断。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.17952" target="_blank" rel="noopener">arXiv cs.AI</a></div></li>
+<li><div class="item-title">CyberPlayground：仓库级 agent 漏洞发现的可控基准</div><div class="item-body">arXiv 论文指出已知 CVE 评测有预训练污染风险、合成语料缺真实感，主张可控真实基准并看为何漏检。评安全 agent 的先用未公开漏洞与过程指标，别只数找到几个。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.18102" target="_blank" rel="noopener">arXiv cs.AI</a></div></li>
+<li><div class="item-title">QiMeng-KernelAgent：补上高性能 kernel 生成的反馈-行动闭环</div><div class="item-body">arXiv 论文称瓶颈在硬件 profile 只给症状、不给到瓶颈的因果映射，导致优化耗 token 且不及专家。让 agent 写 kernel 的先把 profile 转成可行动诊断，别只把原始计数器喂回去。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.18369" target="_blank" rel="noopener">arXiv cs.AI</a></div></li>
+</ul></section><section class="tab-panel" id="s6" style="--sec:#06b6d4"><ul class="items">
+<li><div class="item-title">Ask HN：你如何应对 AI 焦虑，评论 618 条<span class="hot-badge">🔥 热门</span></div><div class="item-body">HN 494 分/618 评论。带团队的先把分工与技能补齐写进计划，别用安抚代替调整。</div><div class="item-src">来源：<a href="https://news.ycombinator.com/item?id=50890747" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">跟进：TRACE Act 反对行动上 HN 399 分<span class="hot-badge">🔥 热门</span></div><div class="item-body">继 12-12 提案、12-13 笔记帖后，OSAI Defense 行动帖 HN 399 分/75 评论。依赖开放权重的先按文本核义务，别按口号决策。</div><div class="item-src">来源：<a href="https://osaidefense.org/campaigns/stop-the-trace-act/" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">GitHub Sponsors 被指仍未向开源开发者支付数千美元<span class="hot-badge">🔥 热门</span></div><div class="item-body">HN 1,643 分/258 评论。靠 Sponsors 收款的先导出应收与到账记录留痕，别只在社交平台喊话。</div><div class="item-src">来源：<a href="https://tadhglewis.dev/github-sponsors-not-paid/" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">“已获 Arm 许可继续运营本站”登 HN 644 分<span class="hot-badge">🔥 热门</span></div><div class="item-body">HN 644 分/78 评论，站点公告获 Arm 许可继续运行。做逆向/文档站的先留许可与商标沟通记录，别等律师函才补。</div><div class="item-src">来源：<a href="https://arm.jonpalmisc.com/?date=20261214" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">算法工资实验 destabilize 护理行业，HN 评论 177 条<span class="hot-badge">🔥 热门</span></div><div class="item-body">HN 163 分/177 评论，AI Now Institute 报告同工不同酬的工资实验。把算法定价/排班用进人力的先做同工同酬审计与申诉渠道，别只算效率。</div><div class="item-src">来源：<a href="https://ainowinstitute.org/publications/research/same-gig-different-pay" target="_blank" rel="noopener">Hacker News</a></div></li>
+<li><div class="item-title">V2EX：感觉被 token 绑架了</div><div class="item-body">用户称公司与个人订阅叠加后上班下班都想烧 token、双机切换输出。给自己定每日任务清单而非额度消耗目标，别让订阅反客为主。</div><div class="item-src">来源：<a href="https://www.v2ex.com/t/1264696#reply1" target="_blank" rel="noopener">V2EX</a></div></li>
+<li><div class="item-title">V2EX：自费 token 干公司的活，每月不到 100 块</div><div class="item-body">用户称公司不掏 token 钱、免费账号限流撞墙后改自费，称雕花任务连 DeepSeek V4.1 Flash 都不需要、hy4 flash 即可。给团队算账的先按任务难度分档选模型，别全员顶配。</div><div class="item-src">来源：<a href="https://www.v2ex.com/t/1264686#reply10" target="_blank" rel="noopener">V2EX</a></div></li>
+<li><div class="item-title">V2EX：agent 集群太爱建 /tmp 且不回收，swap 经常爆</div><div class="item-body">用户称写磁盘怕占空间、只能加提示词让其回收。给 agent 集群先设临时目录配额与自动清理钩子，别靠提示词自觉。</div><div class="item-src">来源：<a href="https://www.v2ex.com/t/1264680#reply2" target="_blank" rel="noopener">V2EX</a></div></li>
+<li><div class="item-title">V2EX：Codex 额度疑似提前重置，昨天 50% 今早 100%</div><div class="item-body">用户称 Astra 6.3 发布时重置后未到正常周重置时间今早又满，疑似 bug。排长任务的先截图留额度变化时间，别按异常重置排交付。</div><div class="item-src">来源：<a href="https://www.v2ex.com/t/1264711#reply3" target="_blank" rel="noopener">V2EX</a></div></li>
+<li><div class="item-title">“科技行业在抛弃五十年软件工程智慧”登 HN</div><div class="item-body">HN 94 分/119 评论。引入 agent 工作流的先保留评审、测试与回滚等基本功，别把速度当质量证据。</div><div class="item-src">来源：<a href="https://slissner.com/posts/has-the-tech-industry-just-gone-mad/" target="_blank" rel="noopener">Hacker News</a></div></li>
+</ul></section>
+  </div>
+</div></main>
+</div>
+<script>
+(function(){
+  var btns=Array.prototype.slice.call(document.querySelectorAll('.sections button'));
+  var panels=Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
+  var secTitle=document.getElementById('secTitle');
+  var secDesc=document.getElementById('secDesc');
+  var secData=[["今日热点", "#ff5a36", ""], ["模型与 API", "#3b82f6", ""], ["开源与工具链", "#10b981", ""], ["Agent 与应用开发", "#8b5cf6", ""], ["部署与推理优化", "#f59e0b", ""], ["研究前沿", "#f43f5e", ""], ["社区热议", "#06b6d4", ""]];
+  if(!btns.length||!panels.length)return;
+  function show(i,hash){
+    btns.forEach(function(b,j){b.classList.toggle('active',j===i);});
+    panels.forEach(function(p,j){p.style.display=j===i?'':'none';});
+    if(secTitle&&secData[i]){secTitle.textContent=secData[i][0];secTitle.style.setProperty('--sec',secData[i][1]);}
+    if(secDesc&&secData[i]){var nt=secData[i][2]||'';secDesc.innerHTML=nt?'<p>'+nt+'</p>':'';secDesc.style.display=nt?'':'none';secDesc.style.setProperty('--sec',secData[i][1]);}
+    if(hash!==false){try{history.replaceState(null,'','#s'+i);}catch(e){}}
+    var cs=document.getElementById('contentScroll');
+    if(window.matchMedia('(max-width:920px)').matches){var hc=document.querySelector('.head-card');if(hc)hc.scrollIntoView({block:'start'});}
+    else{window.scrollTo(0,0);}
+    if(cs)cs.scrollTo(0,0);
+  }
+  btns.forEach(function(b,i){b.addEventListener('click',function(){show(i);});});
+  var m=location.hash.match(/#s(\d+)/),init=m?Math.min(parseInt(m[1],10),btns.length-1):0;
+  show(init,false);
+})();
+</script>
+</body>
+</html>
