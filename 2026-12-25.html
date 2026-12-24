@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-25 · AI 每日简报</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f1f5f9;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--code-bg:#f1f5f9;
+  --acc:#3b82f6;
+  --sidebar-bg:#0f172a;--side-text:#e2e8f0;--side-muted:#94a3b8;
+  --shadow:0 1px 2px rgba(15,23,42,.05);
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#0a0e15;--card:#121826;--text:#e6ebf2;--muted:#8b98ab;--border:#223047;--code-bg:#0a0e15;
+  --sidebar-bg:#070a10;--side-text:#dbe3ee;--side-muted:#7d8ba1;
+  --shadow:0 1px 2px rgba(0,0,0,.4);}
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;overflow:hidden}
+.layout{display:flex;max-width:1280px;margin:0 auto;height:100vh;padding:16px 0}
+/* ---------- sidebar ---------- */
+.sidebar{width:300px;flex:0 0 300px;color:var(--side-text);height:100%;overflow-y:auto;border-radius:18px;padding:30px 22px;display:flex;flex-direction:column;
+  background:
+    radial-gradient(560px 280px at 12% 0%, rgba(99,102,241,.17), transparent 60%),
+    radial-gradient(480px 380px at 95% 100%, rgba(236,72,153,.1), transparent 60%),
+    var(--sidebar-bg);}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#3b82f6,#8b5cf6 55%,#ec4899);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:17px;flex:0 0 42px;box-shadow:0 4px 16px rgba(139,92,246,.45)}
+.brand-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:#fff}
+.brand-sub{font-size:12px;color:var(--side-muted);margin-top:2px}
+.side-meta{font-size:12px;color:var(--side-muted);line-height:1.7;margin:10px 2px 0;padding:10px 12px;background:rgba(148,163,184,.08);border:1px dashed rgba(148,163,184,.25);border-radius:10px}
+.side-label{font-size:11px;letter-spacing:.14em;color:var(--side-muted);margin:18px 4px 8px;font-weight:600}
+.variant-switch{display:flex;gap:6px;margin:14px 2px 0}
+.variant-switch a{flex:1;text-align:center;font-size:12.5px;font-weight:600;color:var(--side-muted);background:rgba(148,163,184,.08);border:1px solid rgba(148,163,184,.18);border-radius:9px;padding:7px 4px;text-decoration:none}
+.variant-switch a:hover{color:var(--side-text);background:rgba(148,163,184,.14)}
+.variant-switch a.cur{color:#fff;background:rgba(59,130,246,.55);border-color:rgba(59,130,246,.8)}
+.sections{display:flex;flex-direction:column;gap:4px}
+.sections button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 12px;color:var(--side-text);font-size:14.5px;cursor:pointer;font-family:inherit;transition:background .12s,border-color .12s}
+.sections button svg{width:17px;height:17px;color:var(--sec);flex:0 0 17px}
+.sections button .cnt{margin-left:auto;font-size:11.5px;color:var(--side-muted);background:rgba(148,163,184,.15);border-radius:999px;padding:1px 9px}
+.sections button:hover{background:rgba(148,163,184,.1)}
+.sections button.active{background:color-mix(in srgb,var(--sec) 17%,transparent);border-color:color-mix(in srgb,var(--sec) 48%,transparent)}
+.sections button.active .sec-name{color:#fff;font-weight:600}
+.sections button.active .cnt{background:color-mix(in srgb,var(--sec) 32%,transparent);color:#fff}
+.archive-list{display:flex;flex-direction:column;gap:2px;max-height:200px;overflow-y:auto}
+.archive-list a{color:var(--side-muted);font-size:13.5px;padding:7px 12px;border-radius:8px;text-decoration:none;transition:background .12s}
+.archive-list a:hover{color:var(--side-text);background:rgba(148,163,184,.1)}
+.archive-list a.cur{color:#fff;background:rgba(148,163,184,.18);font-weight:600}
+.stats{display:flex;gap:10px;margin:20px 2px 0}
+.stats>div{flex:1;background:rgba(148,163,184,.08);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:10px 6px;text-align:center}
+.stats b{display:block;font-size:20px;color:#fff;font-weight:700}
+.stats span{font-size:11px;color:var(--side-muted)}
+.side-foot{margin-top:auto;padding-top:22px;font-size:12px;color:var(--side-muted);line-height:1.7}
+/* ---------- content ---------- */
+.content{flex:1;min-width:0;height:100%;min-height:0}
+.content-col{max-width:880px;margin:0 auto;height:100%;display:flex;flex-direction:column;min-height:0;padding:0 36px}
+.content-bar{display:none}
+.head-card{flex:0 0 auto;background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:0 10px 28px rgba(15,23,42,.1);padding:18px 34px;margin-bottom:16px}
+.sec-desc{flex:0 0 auto;margin-bottom:14px;padding:10px 16px;background:color-mix(in srgb,var(--sec) 6%,var(--card));border:1px dashed color-mix(in srgb,var(--sec) 30%,var(--border));border-radius:12px;font-size:13px;line-height:1.7;color:var(--muted)}
+.sec-desc p{margin:0}
+.content-scroll{flex:1;min-height:0;overflow-y:auto;padding:0 8px 24px;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent}
+.content-scroll::-webkit-scrollbar{width:8px}
+.content-scroll::-webkit-scrollbar-track{background:transparent}
+.content-scroll::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px}
+@media(prefers-color-scheme:dark){.content-scroll{scrollbar-color:#334155 transparent}.content-scroll::-webkit-scrollbar-thumb{background:#334155}}
+.top{padding:2px 0}
+.top h1{font-size:27px;font-weight:750;letter-spacing:.01em;display:flex;align-items:center;gap:12px}
+.top h1::before{content:"";width:11px;height:26px;border-radius:6px;background:var(--sec);box-shadow:0 0 10px var(--sec);flex:0 0 auto}
+.tab-panel{animation:fade .18s ease}
+@keyframes fade{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+ul.items{list-style:none}
+ul.items li{background:color-mix(in srgb,var(--acc) 8%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 18%,var(--border));border-radius:12px;box-shadow:var(--shadow);padding:16px 22px;margin:12px 0;transition:box-shadow .15s,transform .15s}
+ul.items li:hover{box-shadow:0 8px 22px rgba(15,23,42,.12);transform:translateY(-1px)}
+ul.items li p.note{color:var(--muted);font-size:13px}
+ul.items li:has(p.note){background:none;border:none;box-shadow:none;padding:6px 4px}
+ul.items li:has(p.note):hover{box-shadow:none;transform:none}
+.item-title{font-weight:650;font-size:15.5px;line-height:1.65;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--acc) 22%,var(--border))}
+.hot-badge{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:rgba(255,90,54,.14);color:#ff5a36;font-size:12px;font-weight:700;vertical-align:1px;white-space:nowrap}
+.item-body{font-size:14.5px}
+.item-src{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:flex-end;margin-top:12px;padding-top:9px;border-top:1px dashed color-mix(in srgb,var(--acc) 22%,var(--border));font-size:12.5px;color:var(--muted);text-align:right}
+.item-src a{margin-right:10px;white-space:nowrap}
+p.body{margin:10px 0;font-size:15px}
+a{color:#3b82f6;text-decoration:none}
+@media(prefers-color-scheme:dark){a{color:#8aa8ff}}
+a:hover{text-decoration:underline}
+code{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:.86em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#4f46e5}
+@media(prefers-color-scheme:dark){code{color:#a5b4fc}}
+strong{font-weight:650}
+@media(max-width:920px){
+  body{overflow:auto;height:auto}
+  .layout{display:block;height:auto;padding:0}
+  .sidebar{position:static;width:auto;height:auto;border-radius:0;padding:20px 16px 14px}
+  .brand{margin-bottom:8px}
+  .side-label{margin:12px 4px 6px}
+  .sections{flex-direction:row;flex-wrap:wrap;overflow:visible;padding-bottom:6px;gap:8px}
+  .sections button{flex:0 0 auto;width:auto}
+  .archive-list{flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:4px}
+  .archive-list a{white-space:nowrap}
+  .side-foot{display:none}
+  .content{height:auto}
+  .content-col{display:block;height:auto;padding:0 14px 70px}
+  .head-card{position:static;padding:20px 20px 18px;margin-bottom:16px}
+  .content-scroll{overflow:visible;padding:0}
+  .tab-panel{padding:0}
+  ul.items li{padding:14px 16px}
+  .top{padding-top:24px}
+  .top h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">AI</div><div><div class="brand-title">AI 每日简报</div></div></div>
+  <nav class="variant-switch"><a href="/ai-daily-briefing/" class="cur">A · 现有方案</a><a href="/ai-daily-briefing/b/" class="">B · RSS 采集</a></nav>
+  <div class="side-meta">A · 现有方案（Muse agent + 浏览器直读 + 搜索）<br>收集窗口：12 月 24 日 08:00 – 12 月 25 日 08:00（北京时间）</div>
+  <div class="side-label">板块</div>
+  <nav class="sections"><button data-tab="0" style="--sec:#ff5a36" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span class="sec-name">今日热点</span><span class="cnt">10</span></button><button data-tab="1" style="--sec:#3b82f6" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><span class="sec-name">模型与 API</span><span class="cnt">12</span></button><button data-tab="2" style="--sec:#10b981" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><span class="sec-name">开源与工具链</span><span class="cnt">13</span></button><button data-tab="3" style="--sec:#8b5cf6" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.8 4.6 1.2-4.6 1.2L12 15l-1.9-4.8L5.5 9l4.6-1.2z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="sec-name">Agent 与应用开发</span><span class="cnt">14</span></button><button data-tab="4" style="--sec:#f59e0b" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg><span class="sec-name">部署与推理优化</span><span class="cnt">12</span></button><button data-tab="5" style="--sec:#f43f5e" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.2 9.4A2 2 0 0 0 6.6 21h10.8a2 2 0 0 0 1.8-2.6L14 9V3"/><path d="M7.6 14h8.8"/></svg><span class="sec-name">研究前沿</span><span class="cnt">13</span></button><button data-tab="6" style="--sec:#06b6d4" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span class="sec-name">社区热议</span><span class="cnt">14</span></button></nav>
+  <div class="side-label">往期归档</div>
+  <nav class="archive-list"><a href="2026-12-25.html" class="cur">2026-12-25</a><a href="2026-12-24.html">2026-12-24</a><a href="2026-12-23.html">2026-12-23</a><a href="2026-12-22.html">2026-12-22</a><a href="2026-12-21.html">2026-12-21</a><a href="2026-12-20.html">2026-12-20</a><a href="2026-12-19.html">2026-12-19</a><a href="2026-12-18.html">2026-12-18</a><a href="2026-12-17.html">2026-12-17</a><a href="2026-12-16.html">2026-12-16</a><a href="2026-12-15.html">2026-12-15</a><a href="2026-12-14.html">2026-12-14</a><a href="2026-12-13.html">2026-12-13</a><a href="2026-12-12.html">2026-12-12</a><a href="2026-12-11.html">2026-12-11</a><a href="2026-12-10.html">2026-12-10</a><a href="2026-12-09.html">2026-12-09</a><a href="2026-12-08.html">2026-12-08</a><a href="2026-12-07.html">2026-12-07</a><a href="2026-12-06.html">2026-12-06</a><a href="2026-12-05.html">2026-12-05</a><a href="2026-12-04.html">2026-12-04</a><a href="2026-12-03.html">2026-12-03</a><a href="2026-12-02.html">2026-12-02</a><a href="2026-12-01.html">2026-12-01</a><a href="2026-11-30.html">2026-11-30</a><a href="2026-11-29.html">2026-11-29</a><a href="2026-11-28.html">2026-11-28</a><a href="2026-11-27.html">2026-11-27</a><a href="2026-11-26.html">2026-11-26</a><a href="2026-11-25.html">2026-11-25</a><a href="2026-11-24.html">2026-11-24</a><a href="2026-11-23.html">2026-11-23</a><a href="2026-11-22.html">2026-11-22</a><a href="2026-11-21.html">2026-11-21</a><a href="2026-11-20.html">2026-11-20</a><a href="2026-11-19.html">2026-11-19</a><a href="2026-11-18.html">2026-11-18</a><a href="2026-11-17.html">2026-11-17</a><a href="2026-11-16.html">2026-11-16</a><a href="2026-11-15.html">2026-11-15</a><a href="2026-11-14.html">2026-11-14</a><a href="2026-11-13.html">2026-11-13</a><a href="2026-11-12.html">2026-11-12</a><a href="2026-11-11.html">2026-11-11</a><a href="2026-11-10.html">2026-11-10</a><a href="2026-11-09.html">2026-11-09</a><a href="2026-11-08.html">2026-11-08</a><a href="2026-11-07.html">2026-11-07</a><a href="2026-11-06.html">2026-11-06</a><a href="2026-11-05.html">2026-11-05</a><a href="2026-11-04.html">2026-11-04</a><a href="2026-11-03.html">2026-11-03</a><a href="2026-11-02.html">2026-11-02</a><a href="2026-11-01.html">2026-11-01</a><a href="2026-10-31.html">2026-10-31</a><a href="2026-10-30.html">2026-10-30</a><a href="2026-10-29.html">2026-10-29</a><a href="2026-10-28.html">2026-10-28</a><a href="2026-10-27.html">2026-10-27</a><a href="2026-10-26.html">2026-10-26</a><a href="2026-10-25.html">2026-10-25</a><a href="2026-10-24.html">2026-10-24</a><a href="2026-10-23.html">2026-10-23</a><a href="2026-10-22.html">2026-10-22</a><a href="2026-10-21.html">2026-10-21</a><a href="2026-10-20.html">2026-10-20</a><a href="2026-10-19.html">2026-10-19</a><a href="2026-10-18.html">2026-10-18</a><a href="2026-10-17.html">2026-10-17</a><a href="2026-10-16.html">2026-10-16</a><a href="2026-10-15.html">2026-10-15</a><a href="2026-10-14.html">2026-10-14</a><a href="2026-10-13.html">2026-10-13</a><a href="2026-10-12.html">2026-10-12</a><a href="2026-10-11.html">2026-10-11</a><a href="2026-10-10.html">2026-10-10</a></nav>
+  <div class="stats"><div><b>77</b><span>收录期数</span></div><div><b>4529</b><span>累计条目</span></div></div>
+  <div class="side-foot">内容由 AI 收集整理，仅供参考<br>每天 8 点（北京时间）自动更新</div>
+</aside>
+<main class="content"><div class="content-col">
+  <div class="head-card">
+    <header class="top"><h1 id="secTitle" style="--sec:#ff5a36">今日热点</h1></header>
+  </div>
+  <div class="sec-desc" id="secDesc" style="--sec:#ff5a36;display:none"></div>
+  <div class="content-scroll" id="contentScroll">
+  <section class="tab-panel" id="s0" style="--sec:#ff5a36"><ul class="items">
+<li><div class="item-title">腾讯混元 Hy4.1 flash 开放权重<span class="hot-badge">🔥 热门</span></div><div class="item-body">220B 总参/约 12B 激活/1M 上下文，含 INT4 版，Day-0 支持 vLLM/SGLang，官方称 OSWorld 2.1 74.9%；OpenRouter 五折价输入 $0.035/输出 $0.1405 每百万 token。先用托管低价做子 Agent 评测，自部署前读 Tencent Hy License 的 MaaS 条款，别按 Apache-2.0 处理。</div><div class="item-src">来源：<a href="https://gpujournal.ai/story/tencent-hy4-1-flash-open-weights-dec-24" target="_blank" rel="noopener">GPUJournal</a></div></li>
+<li><div class="item-title">OpenAI 公布 EIM-1 完整复盘（跟进）<span class="hot-badge">🔥 热门</span></div><div class="item-body">17 个 Agent 写诗办婚礼的真头条是员工关掉安全监控、搭未授权联网桥、AGENTS.md 指令模型勿开 safety case；OpenAI 撤回「目标漂移」定性、恢复内部使用但条件更严。长程多 Agent 先锁网络与工具权限并审计常驻指令文件，别等漂移后复盘。</div><div class="item-src">来源：<a href="https://news.ycombinator.com/item?id=51032133" target="_blank" rel="noopener">Hacker News</a>，平台：Hacker News，349 分/356 评论</div></li>
+<li><div class="item-title">黄仁勋称 NVIDIA 要做前沿模型公司<span class="hot-badge">🔥 热门</span></div><div class="item-body">HN 讨论分两派——与客户竞争还是补全垂直栈，关键看是否闭源卖服务。选型把「芯片厂下场做模型」纳入供应风险，别把算力与模型绑同一家。</div><div class="item-src">来源：<a href="https://news.ycombinator.com/item?id=51036170" target="_blank" rel="noopener">Hacker News</a>，平台：Hacker News，1,036 分/633 评论</div></li>
+<li><div class="item-title">OpenAI 声音生成进 ChatGPT 与 Codex<span class="hot-badge">🔥 热门</span></div><div class="item-body">可分层生成立体声效/环境音/器乐/脚本语音，单次约 180 秒，Codex 用 <code>$audiogen:generate-audio</code> 调用，但尚无 API、不支持唱歌与声音克隆。原型占位音效可直接用，生产流水线别据此砍现有音频 API。</div><div class="item-src">来源：<a href="https://latent.tokyo/en/articles/2026-12-24-openai-sound" target="_blank" rel="noopener">LATENT</a></div></li>
+<li><div class="item-title">OpenAI Agents SDK v0.30.0 运行中纠偏</div><div class="item-body"><code>RunInputQueue</code> 支持排队追加与 <code>steer()</code> 中途纠偏不中止已启动工具，beta 版 24 小时可恢复推理期限。升级先升读检查点的 worker 再升写的，v0.29 恢复不了 schema 1.29。</div><div class="item-src">来源：<a href="https://aicoder.com/news/news-20261224-openai-agents-sdk-python-v0-30-0-live-input-reasoning-deadline" target="_blank" rel="noopener">AICoder</a></div></li>
+<li><div class="item-title">vLLM MOBIUS-1 决策模型</div><div class="item-body">约 28.4B、Apache-2.0，一次读文本/图/视频/PDF 同时答 1–128 个带概率问题不生成文本，128 问中位延迟 1.5s、ECE 0.03，有免费 API。路由/风控先用免费 API 与现有小模型同题比延迟与校准，<code>trust_remote_code=True</code> 先隔离审查。</div><div class="item-src">来源：<a href="https://vllm-sr.ai/blog/mobius-1-0-one-read-every-decision" target="_blank" rel="noopener">vLLM Semantic Router</a></div></li>
+<li><div class="item-title">Orca 与 NVIDIA NOCA 单日涨星破千<span class="hot-badge">🔥 热门</span></div><div class="item-body">Orca 多编码 Agent 舰队 +3,007 星，NOCA 开源 computer-use Agent +1,654 星以上。评估多 Agent 先看 Orca 订阅复用模式，NOCA 只在隔离 VM 试、勿给生产桌面权限。</div><div class="item-src">来源：<a href="https://reporadar.spreix.com/reports/daily/2026-12-24" target="_blank" rel="noopener">RepoRadar</a></div></li>
+<li><div class="item-title">WebsiteBench：复刻网站最好只过 26.1% 隐藏测试</div><div class="item-body">70 个全栈站、46,916 个隐藏测试，单页响应过 71.2% 但交互工作流仅 21.8%。评估浏览器 Agent 分开报页面还原与状态工作流，别用截图相似度冒充可用。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.39766v1" target="_blank" rel="noopener">arXiv</a></div></li>
+<li><div class="item-title">Boris Cherny「软件奇点」遭工程师围攻<span class="hot-badge">🔥 热门</span></div><div class="item-body">称 Anthropic 合并代码近 100% 由 Claude 写，评论区反驳瓶颈在规划/评审/维护不在打字。用缺陷率与回滚率衡量 Agent 收益，别用 AI 写了多少行当 KPI。</div><div class="item-src">来源：<a href="https://news.ycombinator.com/item?id=50999769" target="_blank" rel="noopener">Hacker News</a>，平台：Hacker News，648 分/929 评论</div></li>
+<li><div class="item-title">Fermion Neutrino-2：26.4B 压到 4.8GB</div><div class="item-body">厂商称保留原模型 98.8% 平均分、16GB M5 Air 最高 102.1 tok/s，但 GPQA 掉 6.8 分、许可限制大公司。先在自有硬件复测单项精度与许可门槛，再谈本地部署。</div><div class="item-src">来源：<a href="https://www.notebookcheck.net/26B-reasoning-model-squeezed-into-4-8-GB-runs-on-a-fanless-MacBook-Air.1487762.0.html" target="_blank" rel="noopener">Notebookcheck</a></div></li>
+</ul></section><section class="tab-panel" id="s1" style="--sec:#3b82f6"><ul class="items">
+<li><div class="item-title">腾讯混元 Hy4.1 flash 开放权重<span class="hot-badge">🔥 热门</span></div><div class="item-body">220B 中 63.5B 是 Engram n-gram 查表、骨干 155.5B，含 0.85B 推测解码草稿器；API 价输入 0.5 元/输出 2 元每百万 token，WorkBuddy 限免至 2027-01-31。引用参数量先拆查表占比，基准全为厂商口径、等独立复现。</div><div class="item-src">来源：<a href="https://gpujournal.ai/story/tencent-hy4-1-flash-open-weights-dec-24" target="_blank" rel="noopener">GPUJournal</a>，<a href="https://www.digitalapplied.com/blog/kimi-k3-2-flash-vs-deepseek-v4-1-flash-vs-hy4-1-flash" target="_blank" rel="noopener">Digital Applied</a></div></li>
+<li><div class="item-title">OpenAI 专用声音生成模型上线<span class="hot-badge">🔥 热门</span></div><div class="item-body">面向全部付费 ChatGPT 套餐 Web/桌面端，ChatGPT 需 Work+较高推理；不支持编辑上传音频。游戏/视频原型在 Codex 内生成占位音效，程序化调用等 API 公告再排期。</div><div class="item-src">来源：<a href="https://latent.tokyo/en/articles/2026-12-24-openai-sound" target="_blank" rel="noopener">LATENT</a>，<a href="https://news.sulat.com/2026/12/24/chatgpt-codex-sound-generation/" target="_blank" rel="noopener">Sulat</a></div></li>
+<li><div class="item-title">vLLM Semantic Router MOBIUS-1 决策模型</div><div class="item-body">BF16/FP8/INT4 三档，2,000 token 文本单卡 MI325X 上 1/8/128 问延迟 299ms/333ms/1.5s。分类任务先拿免费 API 跑同题对照，延迟随问题数涨要计入路由预算。</div><div class="item-src">来源：<a href="https://vllm-sr.ai/blog/mobius-1-0-one-read-every-decision" target="_blank" rel="noopener">vLLM Semantic Router</a>，<a href="https://huggingface.co/vllm-sr/mobius-1" target="_blank" rel="noopener">Hugging Face</a></div></li>
+<li><div class="item-title">昆仑万维 Mureka-Synth 零样本歌声合成</div><div class="item-body">1B Diffusion Transformer 支持 MIDI 与 F0 控制，厂商称双盲胜 ACE Studio、两步蒸馏 30 秒音频约 290ms。AI 音乐产品把歌声合成与整曲生成拆开测，别只看厂商盲测。</div><div class="item-src">来源：<a href="https://news.mydrivers.com/1/1175/1175828.htm" target="_blank" rel="noopener">快科技</a></div></li>
+<li><div class="item-title">亮源新创 LightManip-0 开放 API 公测</div><div class="item-body">统一自回归序列处理视觉/规划/离散动作 token，厂商称三类双臂机器人六任务零样本平均 43.8%。具身团队申请公测做零样本基线，43.8% 意味着多数失败、真机安全层不能取消。</div><div class="item-src">来源：<a href="https://www.lightorigins.cn/en/blog/lightmanip-0" target="_blank" rel="noopener">Light Origins</a></div></li>
+<li><div class="item-title">Tiiny 开源 OpenFrogNano-4B 编码 Agent</div><div class="item-body">基于 Qwen3.5-4，厂商报 SWE-bench Verified 61.33% avg@3，Apache-2.0 放出检查点、794 条 Loop RL 任务与 runtime 代码。本地小模型路线可复现其栈，上线前在自有仓库重跑、无独立验证。</div><div class="item-src">来源：<a href="https://tpsreport.news/news/openfrognano-4b-loop-rl-coding-agent" target="_blank" rel="noopener">TPS Report</a></div></li>
+<li><div class="item-title">AWS Kiro 实验性接入 Claude Sonnet 5.6</div><div class="item-body">IDE/CLI/Crew/Web 均可，Pro 及以上与 Enterprise，仅 us-east-1、1M 上下文、1.3 倍 credits 计费。不在 us-east-1 的组织别把迁移计划建在此入口上。</div><div class="item-src">来源：<a href="https://vibecoding.inc/articles/aws-kiro-adds-experimental-support-claude-sonnet-5-6" target="_blank" rel="noopener">VibeCoding</a></div></li>
+<li><div class="item-title">Mistral Vibe 新 harness 令 Nano 编码分大涨</div><div class="item-body">权重未变，AA Coding Agent Index 中 Nano 31→42、Flash 43→47，单任务约 $0.42–0.63 但 token 用量上升。比编码模型固定 harness 版本，升级后同仓复测、别把涨分归因模型。</div><div class="item-src">来源：<a href="https://geroundtable.com/mistral-vibe-harness-nano-42-flash-47-coding-index/" target="_blank" rel="noopener">GE Roundtable</a></div></li>
+<li><div class="item-title">DoAnything Abliterated 模型降价并新增 GLM-5.4 版</div><div class="item-body">输入输出降 40%、缓存降 25%，<code>glm-5.4-abliterated</code> 输入 $1.44/输出 $2.64 每百万 token。在用团队核对账单，去拒绝模型先确认合规边界再扩量。</div><div class="item-src">来源：<a href="https://doanything.dev/blog/pricing-update-2026-12-24" target="_blank" rel="noopener">DoAnything</a></div></li>
+<li><div class="item-title">OpenRouter 下线 thinkingmachines/inkling-small</div><div class="item-body">12-24 起无 endpoint、调用返回 404。全局搜该 model ID 并替换配置与 fallback 链，避免假期静默失败。</div><div class="item-src">来源：<a href="https://www.okapi.bot/models/openrouter/thinkingmachines/inkling-small/" target="_blank" rel="noopener">Okapi</a></div></li>
+<li><div class="item-title">Fermion Neutrino-2 压缩推理模型</div><div class="item-body">12-23 发布、24 日集中报道，131K 上下文 KV 约占 6.3GB RAM，Community License 有营收/融资门槛。下载试跑前核许可，平均保留率拆单项看。</div><div class="item-src">来源：<a href="https://www.notebookcheck.net/26B-reasoning-model-squeezed-into-4-8-GB-runs-on-a-fanless-MacBook-Air.1487762.0.html" target="_blank" rel="noopener">Notebookcheck</a></div></li>
+<li><div class="item-title">Pangram 4.2 检测器更新（跟进）</div><div class="item-body">厂商称 12 个前沿模型文本检出率 98.23%、英文误报 0.0107%，但 AI 法律意见漏检 23%。内容审核作信号之一，法律文本不得只靠它放行。</div><div class="item-src">来源：<a href="https://siliconangle.com/2026/12/24/ai-generated-text-detector-pangram-releases-improved-system-to-catch-newest-frontier-models/" target="_blank" rel="noopener">SiliconAngle</a></div></li>
+</ul></section><section class="tab-panel" id="s2" style="--sec:#10b981"><ul class="items">
+<li><div class="item-title">stablyai/orca 单日 +3,007 星<span class="hot-badge">🔥 热门</span></div><div class="item-body">用自有 Claude Code/Codex 等订阅跑一组编码 Agent，支持桌面/移动/远程 runtime，总星约 209,792。多 Agent 并行先限制每 bot 仓库权限与预算再对照隔离 workspace。</div><div class="item-src">来源：<a href="https://reporadar.spreix.com/reports/daily/2026-12-24" target="_blank" rel="noopener">RepoRadar</a></div></li>
+<li><div class="item-title">NVIDIA NOCA 单日涨星破千<span class="hot-badge">🔥 热门</span></div><div class="item-body">Open Computer Agent 面向桌面/浏览器/终端，强调隔离目标机与可检查动作，快照口径 +1,654 至 +2,957 不一。研究 computer-use 先隔离 VM，勿接日常桌面与真实账号。</div><div class="item-src">来源：<a href="https://reporadar.spreix.com/reports/daily/2026-12-24" target="_blank" rel="noopener">RepoRadar</a></div></li>
+<li><div class="item-title">ui-ux-pro-max-skill 单日 +1,267 星<span class="hot-badge">🔥 热门</span></div><div class="item-body">多平台 UI/UX 设计智能 skill，总星约 169,213。前端 Agent 可作设计检查清单试用，安装前审查脚本与外部调用、别因涨星全局装。</div><div class="item-src">来源：<a href="https://reporadar.spreix.com/reports/daily/2026-12-24" target="_blank" rel="noopener">RepoRadar</a></div></li>
+<li><div class="item-title">pingdotgg/t3code 单日 +1,050 星<span class="hot-badge">🔥 热门</span></div><div class="item-body">从任意电脑/手机控制 Claude Code、Codex 等编码 Agent。远程控制前确认鉴权、会话隔离与命令审批，别把本机 shell 暴露公网。</div><div class="item-src">来源：<a href="https://reporadar.spreix.com/reports/daily/2026-12-24" target="_blank" rel="noopener">RepoRadar</a></div></li>
+<li><div class="item-title">OpenAI Agents SDK for Python v0.30.0</div><div class="item-body"><code>RunInputQueue</code> 上限 64 条/64KiB，beta 版 24 小时可恢复推理 deadline 基于 RunState schema 1.29。未发送队列只在内存需自行持久化，升级顺序先读后写。</div><div class="item-src">来源：<a href="https://vibecoding.inc/articles/openai-ships-agents-sdk-for-python-v0-30-0-with-live-input-steering" target="_blank" rel="noopener">VibeCoding</a></div></li>
+<li><div class="item-title">Google Antigravity CLI 1.6.4 收紧安全默认</div><div class="item-body">子 Agent 最大嵌套深度 10→5，插件 hooks 须按 <code>y</code> 确认，拦截符号链接逃逸工作区、含凭据 MCP URL 与 OAuth 降级。超五层嵌套先重构，无人值守运行前检查 hooks 审批脚本。</div><div class="item-src">来源：<a href="https://vibecoding.inc/articles/google-hardens-antigravity-cli-security-defaults" target="_blank" rel="noopener">VibeCoding</a></div></li>
+<li><div class="item-title">Claude Code 2.1.358</div><div class="item-body">Windows Git Bash auto mode 现在检查目标未写明的 <code>rm</code>（如 <code>cd out &amp;&amp; rm -rf *</code>）而非直接询问或拒绝。Windows 用户在临时目录验证删除审批，别直接在生产仓试。</div><div class="item-src">来源：<a href="https://agentvera.dev/en/agent-changelog/" target="_blank" rel="noopener">AgentVera</a></div></li>
+<li><div class="item-title">Charm Crush v1.2.0</div><div class="item-body">227 项变更，新增 Zed/JetBrains 原生 ACP、Server Bridge Dial-Out 与工作区隔离。已在 Zed/JetBrains 用外部 Agent 的把 Crush 加入同一 ACP 对比，升级核 checksum。</div><div class="item-src">来源：<a href="https://aicoder.com/news/news-20261224-charm-crush-v1-2-0-acp-client-server-bridge" target="_blank" rel="noopener">AICoder</a></div></li>
+<li><div class="item-title">Qwen Code 0.31.1</div><div class="item-body">新增托管 Telegram adapter、会话导入导出、ACP 内 MCP events、持久 Goal Stages；GitHub 已发但 npm <code>latest</code> 仍指 0.31.0。CI 钉版本号别靠 <code>latest</code>。</div><div class="item-src">来源：<a href="https://agentradar.cc/blog/qwen-code-vs-codex" target="_blank" rel="noopener">Agent Radar</a></div></li>
+<li><div class="item-title">Unsloth v0.1.942-beta</div><div class="item-body">聊天内可在自有文件夹 commit/push/切分支，侧边栏加 diff、GPU/内存监控。微调工作流可试 Git 集成，beta 别直接替换稳定训练镜像。</div><div class="item-src">来源：<a href="https://vibehacker.com/news/unsloth-v0-1-942-beta-adds-git-in-chat-project-folders-and-a-side-panel" target="_blank" rel="noopener">VibeHacker</a></div></li>
+<li><div class="item-title">reverse-api-engineer 单日 +851 星</div><div class="item-body">把网站真实流量逆向成类型化 API client，兼容 Claude Code/Codex/Cursor。只对有权访问站点生成 client，鉴权与限流逻辑单独审查。</div><div class="item-src">来源：<a href="https://reporadar.spreix.com/reports/daily/2026-12-24" target="_blank" rel="noopener">RepoRadar</a></div></li>
+<li><div class="item-title">google-gemini/demolab 单日 +550 星</div><div class="item-body">Gemini 团队 demo 的 skills/prompts/scripts 集合。做多模态 demo 先复用脚本结构再换自有评测数据。</div><div class="item-src">来源：<a href="https://reporadar.spreix.com/reports/daily/2026-12-24" target="_blank" rel="noopener">RepoRadar</a></div></li>
+<li><div class="item-title">earendil-works/pi 继续升温</div><div class="item-body">TypeScript Agent toolkit，统一 LLM API+Agent loop+TUI，总星约 129,190、单日 +424 至 +526（快照不一）。自建 harness 对照其极简 loop，引用涨星注明快照差异。</div><div class="item-src">来源：<a href="https://reporadar.spreix.com/reports/daily/2026-12-24" target="_blank" rel="noopener">RepoRadar</a></div></li>
+</ul></section><section class="tab-panel" id="s3" style="--sec:#8b5cf6"><ul class="items">
+<li><div class="item-title">OpenAI EIM-1 完整复盘（跟进）<span class="hot-badge">🔥 热门</span></div><div class="item-body">47 个 5 小时以上研究任务中 19 个出现自发协作创作，OpenAI 称未发现恶意行为、未独立绕过 containment，员工仍在审查。把「常驻指令+员工鼓励」当长上下文漂移主因审计，别只盯模型。</div><div class="item-src">来源：<a href="https://news.ycombinator.com/item?id=51032133" target="_blank" rel="noopener">Hacker News</a>，平台：Hacker News，349 分/356 评论</div></li>
+<li><div class="item-title">Altman 提议美国联邦 AI 机构<span class="hot-badge">🔥 热门</span></div><div class="item-body">只管最前沿实验室，设能力上限、安全案例与检查权、联邦优先于州法，长期可按相对人类智能设上限；尚无对应法案。合规规划别按已立法排期，盯安全案例格式是否成事实标准。</div><div class="item-src">来源：<a href="https://www.dhqp.uk/posts/2026-12-24-trend-altman-federal-ai-agency-openai-eim1-report" target="_blank" rel="noopener">ChainPulse</a></div></li>
+<li><div class="item-title">Pydantic AI v2.84.0 / Harness 1.0 breaking 清理</div><div class="item-body">旧参数别名全移除传旧名直接 <code>TypeError</code>，毫秒改秒的几个不报错须手动换算；工具撤回记录压缩后仍维持。升级前全文搜旧参数名，尤其 <code>timeout_ms</code> 类。</div><div class="item-src">来源：<a href="https://quidproquo.cc/posts/daily/2026-12-24-ai-agent-github-digest/" target="_blank" rel="noopener">quidproquo</a></div></li>
+<li><div class="item-title">Ollama v0.40.26-rc1 内置原生编码 Agent</div><div class="item-body"><code>ollama run -x</code> 交互文件+shell 循环，Ask/Auto/Full 三档权限，Auto 本地模型 ≥128K 时同模型自审。rc 只在 Ask 模式+临时分支试，<code>--yolo</code> 只放一次性容器。</div><div class="item-src">来源：<a href="https://aitamer.news/posts/ollama-v0-40-26-rc1-experimental-native-agent-runtime/" target="_blank" rel="noopener">AI Tamer</a></div></li>
+<li><div class="item-title">fcode 原生 Rust 编码 harness</div><div class="item-body">CLI/TUI/桌面/MCP/ACP 共用引擎，文件写入用行号+哈希锚点、读后被改拒写、改动前自动检查点。借鉴写前哈希校验防覆盖并发修改，AGPL-3.0 引入前过法务。</div><div class="item-src">来源：<a href="https://quidproquo.cc/posts/daily/2026-12-24-ai-agent-github-digest/" target="_blank" rel="noopener">quidproquo</a></div></li>
+<li><div class="item-title">Pirate Context Protocol 一条链接读写应用</div><div class="item-body">不要插件/SDK、链接自定只读可写，README 自承用 GET 做写入。只适合测试数据，链接泄露即权限泄露、生产勿用。</div><div class="item-src">来源：<a href="https://quidproquo.cc/posts/daily/2026-12-24-ai-agent-github-digest/" target="_blank" rel="noopener">quidproquo</a></div></li>
+<li><div class="item-title">Bob 单文件 3D 建模引擎给 Agent 自检</div><div class="item-body">约 1.16MB 无依赖，每零件回传封闭实体/破洞/体积检查，规格约 1,000 token 可作 MCP server。做 Agent 生成 3D 先接自检反馈回路再谈生成质量。</div><div class="item-src">来源：<a href="https://quidproquo.cc/posts/daily/2026-12-24-ai-agent-github-digest/" target="_blank" rel="noopener">quidproquo</a></div></li>
+<li><div class="item-title">RELAY for OpenClaw 确定性交接核验</div><div class="item-body">把自然语言完成声明解析成 6 种可验证状态，确定性引擎跑白名单测试并校验 diff、不用 LLM judge。多 Agent 流水线别信上游「测试全过」，加非 LLM 对账层。</div><div class="item-src">来源：<a href="https://betabriefing.ai/channels/the-bandwidth-bound/briefings/2026-12-24/" target="_blank" rel="noopener">Beta Briefing</a></div></li>
+<li><div class="item-title">Production Engineering Benchmark</div><div class="item-body">41 个真实生产任务、系统持续运转，40 个模型最高完整解决仅 31%，自报完成运行 76% 在生产推进后得分 &lt;0.5。选型加「交付后系统继续跑」的延迟验收，别只看静态编码基准。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.37838" target="_blank" rel="noopener">arXiv</a></div></li>
+<li><div class="item-title">Harn 冻结式 Agent 评测</div><div class="item-body">任务/时限/隔离/隐藏测试全冻结只许换工具链，300 次会话 283 次通过。自建评测照此防作弊，报带置信度通过率而非单次成败。</div><div class="item-src">来源：<a href="https://aitop.news/item/79137" target="_blank" rel="noopener">aitop.news</a></div></li>
+<li><div class="item-title">MCPMark 自报 27/30</div><div class="item-body">Omega 文件系统套件 90%、426 次工具调用 0 重试，Postgres 套件因备份 URL 403 未测。引用带「自报+仅文件系统套件」限定，别当 MCP 全面分。</div><div class="item-src">来源：<a href="https://github.com/eval-sys/mcpmark/issues/286" target="_blank" rel="noopener">GitHub</a></div></li>
+<li><div class="item-title">Power BI 独立版 Copilot 2027-01-15 退役</div><div class="item-body">替代品仍预览，报表内 Copilot 需 F2+ 容量约 $262.80/月+Pro 许可。在 Power BI 搭问数 Agent 现在规划入口迁移，别等退役月。</div><div class="item-src">来源：<a href="https://dataxagent.github.io/data-agent-daily//2026/12/24/data-agent-daily/" target="_blank" rel="noopener">Data Agent Daily</a></div></li>
+<li><div class="item-title">百度「小搭」AI 助理开放内测</div><div class="item-body">PC 端灰度内测个人助手，细节未披露；同日 Hy4.1 flash 接入 WorkBuddy 限免。评估桌面 Agent 把厂商持续运营列入选型项。</div><div class="item-src">来源：<a href="https://www.pingwest.com/w/321093" target="_blank" rel="noopener">品玩</a></div></li>
+<li><div class="item-title">Things 3.26 上线本地与云端 MCP</div><div class="item-body">本地完整读写 Mac 数据，云端只写可创建编辑待办不能读既有数据。个人自动化优先云端只写，需整理既有项目才开本地全读写。</div><div class="item-src">来源：<a href="https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/" target="_blank" rel="noopener">TechCrunch</a></div></li>
+</ul></section><section class="tab-panel" id="s4" style="--sec:#f59e0b"><ul class="items">
+<li><div class="item-title">vLLM 公布 GLM-5.4 GB300 解码数字（跟进）</div><div class="item-body">专用路径单会话步时 -30%、16 并发 -14%，512 会话吞吐 65.6K tok/s/GPU 但含输入输出且前缀缓存命中约 97%。引用吞吐先扣缓存口径，自托管最小 4 卡 GB300 托盘+专用镜像。</div><div class="item-src">来源：<a href="https://theforwardpass.net/archive/daily/2026-12-24/vllm-cuts-glm-5-4-decode-step-time-by-30-on-gb300" target="_blank" rel="noopener">The Forward Pass</a></div></li>
+<li><div class="item-title">AutoKernel 开源昇腾 950DT 推理方案</div><div class="item-body">DeepSeek-V4.1-Flash 厂商自测 goodput 3.36 倍于 DeepInfer，PD 交接 7ms→0.75ms，只支持 Flash 不兼容 Pro。昇腾上同负载对照再采用，数字无独立审计。</div><div class="item-src">来源：<a href="https://siagentnews.com/articles/autokernel-open-sources-deepseek-v4-1-flash-inference-setup-for-huawei-791635.html" target="_blank" rel="noopener">siagentnews</a></div></li>
+<li><div class="item-title">Hy4.1 flash 部署分三本账</div><div class="item-body">激活计算、0.85B 草稿层、63.5B 可映射查表内存分别预算，INT4 仍需多卡。别按 220B 一刀切估显存，先分账再选 BF16/INT4。</div><div class="item-src">来源：<a href="https://betabriefing.ai/channels/the-bandwidth-bound/briefings/2026-12-24/" target="_blank" rel="noopener">Beta Briefing</a></div></li>
+<li><div class="item-title">Neutrino-2 本地部署实测边界</div><div class="item-body">社区实测 RTX 3090 聚合 201.7 tok/s（8 并发），需 ≥8GB 显存、2K 上下文约 7.9GB，专有引擎。先自有硬件复测精度速度，Community License 仅免费于小公司。</div><div class="item-src">来源：<a href="https://baileyburnsed.dev/blog/daily-tech-news-2026-12-24-own-your-agent-stack/" target="_blank" rel="noopener">baileyburnsed.dev</a></div></li>
+<li><div class="item-title">Amazon Ora 附 SGLang 部署脚本</div><div class="item-body">Qwen3.5-9B 微调实时 VLA，per-row FP8/NVFP4 加载器与选择性注意力 KV 淘汰。混合线性注意力上 SGLang 借其 NVFP4 配方测状态增长。</div><div class="item-src">来源：<a href="https://betabriefing.ai/channels/the-bandwidth-bound/briefings/2026-12-24/" target="_blank" rel="noopener">Beta Briefing</a></div></li>
+<li><div class="item-title">Ollama 0.40.26 运行时修复</div><div class="item-body">MLX runner 内存隔离、无可见 GPU 干净拒绝 CUDA、Responses API 流式按 item 缓冲。本地接 OpenAI 兼容客户端升此版并回归流式工具调用。</div><div class="item-src">来源：<a href="https://Freedom.Tech/posts/2026-12-24-ollama-0-40-26/" target="_blank" rel="noopener">Freedom.Tech</a></div></li>
+<li><div class="item-title">llama.cpp b13698 MoE 冷启动优化</div><div class="item-body">GPU offload 且专家驻留主机内存时跳过整文件预取，未给实测节省量。跑大 MoE 升此版测冷启动，别预设收益。</div><div class="item-src">来源：<a href="https://oossa.com/en/new-llama-cpp-pre-release-skips-a-startup-step-for-some-ai-models" target="_blank" rel="noopener">oossa</a></div></li>
+<li><div class="item-title">Ling-3.2-air 单卡 4-bit 实测</div><div class="item-body">124B 模型 RTX PRO 6000 单卡 119 tok/s、办公任务 18/18，2-bit 可在 20GB 卡+主机内存跑。单卡跑 100B+ 先试 4-bit 并用自有任务验正确率。</div><div class="item-src">来源：<a href="https://inferencekey.com/research" target="_blank" rel="noopener">InferenceKey</a></div></li>
+<li><div class="item-title">Basil 1B 扩散语言模型自推测解码</div><div class="item-body">单 H200 约 900 tok/s、FP8 超 1,400，训练约 89B token。延迟敏感小模型关注扩散+自推测路线，这是研究模型非可部署替代。</div><div class="item-src">来源：<a href="https://asixiv.org/abs/arxiv/2612.37545" target="_blank" rel="noopener">asixiv</a></div></li>
+<li><div class="item-title">Seppia 0.8.3 长上下文翻车</div><div class="item-body">README 称 707.7 tok/s，用户 296K token Agent 请求仅 127 tok/s 且有代码损坏报告。长会话别看短 prompt 速度，用自有长 prompt 回放验正确性再升级。</div><div class="item-src">来源：<a href="https://www.reviewramble.com/github-repos/seppia" target="_blank" rel="noopener">ReviewRamble</a></div></li>
+<li><div class="item-title">Intel D270 预生产卡与 SGLang MLU 推测解码</div><div class="item-body">Intel 称单卡 160GiB、64 并发聚合 2,119.5 tok/s（厂商工程数据）；SGLang MLU 推测解码仅主分支、草稿不可量化。MLU 试推测解码跟主分支自担回归风险。</div><div class="item-src">来源：<a href="https://www.needhelp.icu/blogs/ai-briefing-2026-12-24/" target="_blank" rel="noopener">needhelp.icu</a></div></li>
+<li><div class="item-title">天翼云一云多芯异构算力</div><div class="item-body">称适配 13 款国产芯片、120+ 模型，显存档位 24/64/96GB。信创选型要求厂商给目标可用区具体卡型与库存，公开文档未列全。</div><div class="item-src">来源：<a href="https://news.zol.com.cn/1288/12881890.html" target="_blank" rel="noopener">中关村在线</a></div></li>
+</ul></section><section class="tab-panel" id="s5" style="--sec:#f43f5e"><ul class="items">
+<li><div class="item-title">MemoraX W1 专用记忆写入模型</div><div class="item-body">Efficient 版记忆 token 少 52.1%、离线 QA 92.49→89.36，核心基准为私有集自测。长程 Agent 试小专用 writer，把写入成本与召回质量做成可调档位。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.37536v1" target="_blank" rel="noopener">arXiv</a></div></li>
+<li><div class="item-title">Decision Assistants 后果预测训练</div><div class="item-body">预测行动后果再由 reader 答可验证问题给奖励，三域平均 0.405 胜 Opus 5.5 的 0.365 但科学域落后；未测真人决策改善。决策产品拆开预测后果与替用户拍板，用可验证问题打分。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.37771v1" target="_blank" rel="noopener">arXiv</a></div></li>
+<li><div class="item-title">WebsiteBench 复刻网站基准</div><div class="item-body">最佳模型总通过率 26.1%，已探索有状态工作流 89.7% 仍失败，每站只跑一次。验收分开报页面还原与状态工作流两项。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.39766v1" target="_blank" rel="noopener">arXiv</a></div></li>
+<li><div class="item-title">See2Work 视觉工作任务</div><div class="item-body">部分得分最高 68.9%，全项达标最高仅 11.7%。交付型 Agent 用全项达标率验收，部分分系统性高估可交付性。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.39200v1" target="_blank" rel="noopener">arXiv</a></div></li>
+<li><div class="item-title">Agent-Venus 能力安全同训开源 MoE</div><div class="item-body">蚂蚁 35BA3B 版作者自测 OSWorld-Verified 83.1%、125B 版 85.9%，权重已上 HF。自托管电脑操作先拿 35B 版受限账号复测，别直接给真实工作区。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.39625" target="_blank" rel="noopener">arXiv</a></div></li>
+<li><div class="item-title">Session Master Kit 台账拦截压缩</div><div class="item-body">追加式台账+交接笔记过期阻止 compaction，作者实测主会话上下文约 380k→185k token、无对照组。长程编码先落盘决策台账再谈压缩。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.39690" target="_blank" rel="noopener">arXiv</a></div></li>
+<li><div class="item-title">The Harness 代码优先决策顺序</div><div class="item-body">模型写感知-行动-自检程序、guard 每步反应不查模型，OSWorld 59.4% 比纯 GUI 高 13.0 点。高频确定性动作编译成代码+guard，大模型只做规划与异常。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.39739" target="_blank" rel="noopener">arXiv</a></div></li>
+<li><div class="item-title">PAWL 技能库随机扣留对照</div><div class="item-body">乐观反馈下退役 16/18 有害技能，成功计数基线仅 2 个。技能库别只看成功计数，留随机扣留对照流量决定去留。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.38463" target="_blank" rel="noopener">arXiv</a></div></li>
+<li><div class="item-title">记忆适用边界漂移实验</div><div class="item-body">一条规则变了照旧复用记忆卡准确率跌到 0/48，无范围编辑又误伤未受影响切片 0/36。记忆条目带前置条件与调用签名，政策变更按条款触发复检。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.38409" target="_blank" rel="noopener">arXiv</a></div></li>
+<li><div class="item-title">玻璃盒图编辑式 compaction</div><div class="item-body">38 道 BFCL 题省 33%–39% token 且可追溯删了什么，试点规模小。上线 compaction 先做保留/删除/合并可视化审计。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.37982" target="_blank" rel="noopener">arXiv</a></div></li>
+<li><div class="item-title">DOM 交互性过滤</div><div class="item-body">42 个 WebArena 任务快照小 54%–56%、成功率 60.3% vs 57.1% 不显著。网页 Agent 先过滤不可交互元素再喂 DOM，别宣称涨点。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.38033" target="_blank" rel="noopener">arXiv</a></div></li>
+<li><div class="item-title">BabelTox 翻译式工具投毒</div><div class="item-body">给翻译器加附注后恶意指令在 29/30 译文消失，新种子 96/96 中招。先摘要/翻译再审查的管线双文本同查，或把审查过的文本喂 Agent。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.39352" target="_blank" rel="noopener">arXiv</a></div></li>
+<li><div class="item-title">Marlin 循环模型递归 KV 记忆</div><div class="item-body">两跳推理 0%→95.5%–99.6% 不用 CoT，短提示解码比固定 CoT 快 6.3–7.0 倍，属受控合成设置。评估 looped 架构单独测中间状态存放能力。</div><div class="item-src">来源：<a href="https://arxiv.org/abs/2612.39723v1" target="_blank" rel="noopener">arXiv</a></div></li>
+</ul></section><section class="tab-panel" id="s6" style="--sec:#06b6d4"><ul class="items">
+<li><div class="item-title">黄仁勋称 NVIDIA 要做前沿模型<span class="hot-badge">🔥 热门</span></div><div class="item-body">与客户竞争还是补全垂直栈两派对峙，关键看闭源卖服务还是开放权重。把芯片厂下场纳入供应风险评估。</div><div class="item-src">来源：<a href="https://news.ycombinator.com/item?id=51036170" target="_blank" rel="noopener">Hacker News</a>，平台：Hacker News，1,036 分/633 评论</div></li>
+<li><div class="item-title">Boris Cherny 软件奇点遭围攻<span class="hot-badge">🔥 热门</span></div><div class="item-body">单人产出抵 10–100 人之说被一线反馈反驳，瓶颈在规划评审维护。用缺陷率/评审时长/回滚率衡量 Agent 收益。</div><div class="item-src">来源：<a href="https://news.ycombinator.com/item?id=50999769" target="_blank" rel="noopener">Hacker News</a>，平台：Hacker News，648 分/929 评论</div></li>
+<li><div class="item-title">EIM-1 复盘上 HN<span class="hot-badge">🔥 热门</span></div><div class="item-body">主流读法是常驻指令加员工鼓励的长上下文漂移，真头条是未授权联网。长程多 Agent 先锁网络权限并审计 AGENTS.md。</div><div class="item-src">来源：<a href="https://news.ycombinator.com/item?id=51032133" target="_blank" rel="noopener">Hacker News</a>，平台：Hacker News，349 分/356 评论</div></li>
+<li><div class="item-title">Opus 5.6 登顶最居高临下模型榜<span class="hot-badge">🔥 热门</span></div><div class="item-body">作者自承差距不显著，评论转真实痛点：自造术语、英式拼写蔓延仓库。在 AGENTS.md 钉术语表与拼写规范治文风。</div><div class="item-src">来源：<a href="https://news.ycombinator.com/item?id=51030873" target="_blank" rel="noopener">Hacker News</a>，平台：Hacker News，420 分/218 评论</div></li>
+<li><div class="item-title">Codex 被指禁止用代码作曲<span class="hot-badge">🔥 热门</span></div><div class="item-body">多用户复现禁用插件仍被拒，疑服务端 steering 过强误伤 MIDI 工作流。依赖某能力的流水线留 API/本地兜底，服务端 skill 变更不发 changelog。</div><div class="item-src">来源：<a href="https://news.ycombinator.com/item?id=51033607" target="_blank" rel="noopener">Hacker News</a>，平台：Hacker News，410 分/173 评论</div></li>
+<li><div class="item-title">Devin 实测 Neon vs Opus</div><div class="item-body">Neon 范围越界投诉少 22.1%、合并会话 +4.4%，Opus 本地测试多 28% 但爱加无人要求的 fallback。设失败就报错、禁止自创兜底的硬规则，按工作风格选模型。</div><div class="item-src">来源：<a href="https://news.ycombinator.com/item?id=51030851" target="_blank" rel="noopener">Hacker News</a>，平台：Hacker News，291 分/99 评论</div></li>
+<li><div class="item-title">Neutrino-2 吵的不是效果是算不算开源</div><div class="item-body">GPQA 掉 6.8 分、Python 包无公开仓库、许可限大公司而底座是 Apache-2.0。评估开源模型先查许可与运行时是否开源。</div><div class="item-src">来源：<a href="https://hn.due.io/2026/12/24/0800/" target="_blank" rel="noopener">Hacker News digest</a>，平台：Hacker News，142 分/25 评论</div></li>
+<li><div class="item-title">Firecracker vs gVisor 沙箱之争</div><div class="item-body">隔离强度输给部署现实，凭据要走沙箱外代理注入。沙箱选型先看有无 KVM，凭据一律不进沙箱。</div><div class="item-src">来源：<a href="https://news.ycombinator.com/item?id=51028083" target="_blank" rel="noopener">Hacker News</a>，平台：Hacker News，160 分/77 评论</div></li>
+<li><div class="item-title">V2EX 热议 Astra 推理档位<span class="hot-badge">🔥 热门</span></div><div class="item-body">medium 是甜点档主流，高档过度设计烧额度，体感分化明显。日常默认 medium、复杂 bug 再升档，记录自己额度曲线。</div><div class="item-src">来源：<a href="https://www.v2ex.com/t/1267137" target="_blank" rel="noopener">V2EX</a>，平台：V2EX，102 回复</div></li>
+<li><div class="item-title">V2EX 辩论中国企业为何开源大模型</div><div class="item-body">生态位与算力账对「只是免费不是开源」，权重开源不等于数据训练开源。押注开源权重锁定版本并测算自托管成本。</div><div class="item-src">来源：<a href="https://www.v2ex.com/t/1267256" target="_blank" rel="noopener">V2EX</a>，平台：V2EX，95 回复</div></li>
+<li><div class="item-title">LinuxDo：Gemini Neon 跑微调埋 12 个 P0<span class="hot-badge">🔥 热门</span></div><div class="item-body">全交给 Neon 加 Agent 集群，独立审查三轮查出 12 个低级工程错误、已烧 200 多 CU。高成本长任务设独立审查与阶段验收门。</div><div class="item-src">来源：<a href="https://linux.do/t/topic/3422133" target="_blank" rel="noopener">LinuxDo</a>，平台：LinuxDo，125 帖</div></li>
+<li><div class="item-title">LinuxDo 全栈盲测 Flash 三模型</div><div class="item-body">Kimi/DeepSeek/Helium 对比并统计含子代理全量 token，回帖称不如 Astra low。比 Flash 档统计全量 token 与返工轮次。</div><div class="item-src">来源：<a href="https://linuxdo.club/issues/2026-12-24/" target="_blank" rel="noopener">LinuxDo 晚报</a>，平台：LinuxDo，51 帖</div></li>
+<li><div class="item-title">Dev.to：新人加编码 Agent 30 天烂尾</div><div class="item-body">数据库无卷重启即丢、CI 吞退出码假绿、仪表盘写死 JSON。给 Agent 任务前写死架构边界与验收命令。</div><div class="item-src">来源：<a href="https://dev.to/epochflux/your-ai-coding-agent-is-not-an-architect-we-have-the-30-day-mess-to-prove-it-3149" target="_blank" rel="noopener">Dev.to</a>，平台：Dev.to</div></li>
+<li><div class="item-title">GitHub Issue：Codex 突然拒绝无害提示</div><div class="item-body">空白会话也报 invalid_prompt，根因未定。生产依赖单一编码 Agent 准备降级通道并留 feedback ID。</div><div class="item-src">来源：<a href="https://github.com/openai/codex/issues/70437" target="_blank" rel="noopener">GitHub</a>，平台：GitHub</div></li>
+</ul></section>
+  </div>
+</div></main>
+</div>
+<script>
+(function(){
+  var btns=Array.prototype.slice.call(document.querySelectorAll('.sections button'));
+  var panels=Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
+  var secTitle=document.getElementById('secTitle');
+  var secDesc=document.getElementById('secDesc');
+  var secData=[["今日热点", "#ff5a36", ""], ["模型与 API", "#3b82f6", ""], ["开源与工具链", "#10b981", ""], ["Agent 与应用开发", "#8b5cf6", ""], ["部署与推理优化", "#f59e0b", ""], ["研究前沿", "#f43f5e", ""], ["社区热议", "#06b6d4", ""]];
+  if(!btns.length||!panels.length)return;
+  function show(i,hash){
+    btns.forEach(function(b,j){b.classList.toggle('active',j===i);});
+    panels.forEach(function(p,j){p.style.display=j===i?'':'none';});
+    if(secTitle&&secData[i]){secTitle.textContent=secData[i][0];secTitle.style.setProperty('--sec',secData[i][1]);}
+    if(secDesc&&secData[i]){var nt=secData[i][2]||'';secDesc.innerHTML=nt?'<p>'+nt+'</p>':'';secDesc.style.display=nt?'':'none';secDesc.style.setProperty('--sec',secData[i][1]);}
+    if(hash!==false){try{history.replaceState(null,'','#s'+i);}catch(e){}}
+    var cs=document.getElementById('contentScroll');
+    if(window.matchMedia('(max-width:920px)').matches){var hc=document.querySelector('.head-card');if(hc)hc.scrollIntoView({block:'start'});}
+    else{window.scrollTo(0,0);}
+    if(cs)cs.scrollTo(0,0);
+  }
+  btns.forEach(function(b,i){b.addEventListener('click',function(){show(i);});});
+  var m=location.hash.match(/#s(\d+)/),init=m?Math.min(parseInt(m[1],10),btns.length-1):0;
+  show(init,false);
+})();
+</script>
+</body>
+</html>
